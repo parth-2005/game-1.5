@@ -1,0 +1,40 @@
+{
+  "fbx": "A-3102_plastic_chair_A.fbx",
+  "generator": "ArtSource/Scripts/g15bl/props_cmp.py (route A)",
+  "id": "A-3102",
+  "lod_tris": [
+    36,
+    16,
+    13
+  ],
+  "meta": {
+    "seconds": 0.031
+  },
+  "name": "plastic_chair_A",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.23000000417232513,
+      0.27906617522239685,
+      0.8500062823295593
+    ],
+    "bbox_min": [
+      -0.23000000417232513,
+      -0.20999999344348907,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_plastic_white"
+    ],
+    "size": [
+      0.46000000834465027,
+      0.4890661835670471,
+      0.8500062823295593
+    ],
+    "tris": 72
+  }
+}

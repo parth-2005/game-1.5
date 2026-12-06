@@ -92,8 +92,10 @@ namespace Game15.Editor
                 var floor = GameObject.CreatePrimitive(PrimitiveType.Plane); floor.transform.localScale = new Vector3(2, 1, 2);
                 floor.GetComponent<MeshRenderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(G15Paths.Materials + "/g15_concrete.mat");
                 var cam = MakeCam(); int n = 0;
+                var idf = new CommandLine(Environment.GetCommandLineArgs()).Get("ids", ""); var idl = idf.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
                 foreach (var pp in Directory.GetFiles(G15Paths.Prefabs, "A-*.prefab"))
                 {
+                    if (idl.Length > 0 && !Array.Exists(idl, x => Path.GetFileName(pp).StartsWith(x))) continue;
                     var pf = AssetDatabase.LoadAssetAtPath<GameObject>(pp.Replace('\\', '/')); var inst = (GameObject)PrefabUtility.InstantiatePrefab(pf);
                     var rs = inst.GetComponentsInChildren<Renderer>(); Bounds b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
                     float rad = Mathf.Max(b.extents.magnitude * 1.7f, 0.8f);

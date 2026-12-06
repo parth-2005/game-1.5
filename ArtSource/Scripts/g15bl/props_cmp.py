@@ -43,7 +43,7 @@ def chair_b(p, s):
     for sx in (-1, 1):
         for sy in (-1, 1): m.obox(sx * 0.205, sy * 0.185, 0.215, 0.032, 0.032, 0.43, METAL, rx=sy * 3, rz=0)   # splayed tube legs
     m.box(-0.21, -0.19, 0.12, 0.21, -0.17, 0.14, METAL); m.box(-0.21, 0.17, 0.12, 0.21, 0.19, 0.14, METAL)   # stretchers
-    ob = m.finish(1.0); mod = ob.modifiers.new("sub", 'SUBSURF'); mod.levels = 1; bpy.context.view_layer.objects.active = ob; bpy.ops.object.modifier_apply(modifier=mod.name); bevel(ob, 0.004, 2)
+    ob = m.finish(1.0); bevel(ob, 0.006, 3)   # bevel only: a subsurf modifier on thin boxes collapses them into blobs (first attempt, discarded)
     return [ob], {"lod_ratios": [1.0, 0.5, 0.2]}
 
 # ---------------- P11 ceiling fan ----------------

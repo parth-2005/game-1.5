@@ -1,0 +1,40 @@
+{
+  "fbx": "A-3101_oil_drum_A.fbx",
+  "generator": "ArtSource/Scripts/g15bl/props_cmp.py (route A)",
+  "id": "A-3101",
+  "lod_tris": [
+    104,
+    64,
+    34
+  ],
+  "meta": {
+    "seconds": 0.07
+  },
+  "name": "oil_drum_A",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.30000001192092896,
+      0.30000001192092896,
+      0.8799999952316284
+    ],
+    "bbox_min": [
+      -0.30000001192092896,
+      -0.30000001192092896,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_steel_blue"
+    ],
+    "size": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.8799999952316284
+    ],
+    "tris": 368
+  }
+}

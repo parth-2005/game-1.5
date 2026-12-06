@@ -11,8 +11,10 @@ namespace Game15.Editor
         public static void Run()
         {
             AssetDatabase.Refresh();
-            int mats = MaterialBuilder.Build();
-            foreach (var f in Directory.GetFiles(G15Paths.Models, "*.fbx")) AssetDatabase.ImportAsset(f.Replace('\\', '/'), ImportAssetOptions.ForceUpdate);
+            int mats = MaterialBuilder.Build(); AssetDatabase.Refresh(); mats += MaterialBuilder.BuildExtra();
+            var tsv = new System.Text.StringBuilder("file\timport_seconds\n");
+            foreach (var f in Directory.GetFiles(G15Paths.Models, "*.fbx")) { var sw = System.Diagnostics.Stopwatch.StartNew(); AssetDatabase.ImportAsset(f.Replace('\\', '/'), ImportAssetOptions.ForceUpdate); tsv.Append(Path.GetFileName(f)).Append('\t').Append(sw.Elapsed.TotalSeconds.ToString("F3")).Append('\n'); }
+            Directory.CreateDirectory("Logs"); File.WriteAllText("Logs/unity_import_times.tsv", tsv.ToString());
             int prefabs = PrefabBuilder.Build();
             AssetDatabase.SaveAssets(); AssetDatabase.Refresh();
             Debug.Log($"[G15:pipeline] materials={mats} prefabs={prefabs}");

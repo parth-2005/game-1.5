@@ -1,0 +1,41 @@
+{
+  "fbx": "A-3103_ceiling_fan_A.fbx",
+  "generator": "ArtSource/Scripts/g15bl/props_cmp.py (route A)",
+  "id": "A-3103",
+  "lod_tris": [
+    64,
+    60,
+    34
+  ],
+  "meta": {
+    "seconds": 0.031
+  },
+  "name": "ceiling_fan_A",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.5950000286102295,
+      0.5502851009368896,
+      0.44999998807907104
+    ],
+    "bbox_min": [
+      -0.35812175273895264,
+      -0.5502851009368896,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_teak",
+      "g15_metal"
+    ],
+    "size": [
+      0.9531217813491821,
+      1.1005702018737793,
+      0.44999998807907104
+    ],
+    "tris": 184
+  }
+}

@@ -39,6 +39,24 @@ namespace Game15.Editor
             return root.materials.Length;
         }
 
+        [Serializable] class Extra { public string name, albedo, normal, ms, ao; public float smooth, metal; }
+        [Serializable] class ExtraRoot { public Extra[] materials; }
+        /// <summary>AI-generated and licensed assets: materials from materials_extra.json (written by Tools/assets/prep_extra_materials.py).</summary>
+        public static int BuildExtra()
+        {
+            var json = AssetDatabase.LoadAssetAtPath<TextAsset>(G15Paths.Textures + "/materials_extra.json"); if (json == null) return 0; var root = JsonUtility.FromJson<ExtraRoot>(json.text); var shader = Shader.Find("Universal Render Pipeline/Lit");
+            foreach (var e in root.materials)
+            {
+                string path = $"{G15Paths.Materials}/{e.name}.mat"; var m = AssetDatabase.LoadAssetAtPath<Material>(path); if (m == null) { m = new Material(shader); AssetDatabase.CreateAsset(m, path); } m.shader = shader;
+                Tex(m, "_BaseMap", e.albedo); m.SetColor("_BaseColor", Color.white);
+                if (!string.IsNullOrEmpty(e.normal)) { Tex(m, "_BumpMap", e.normal); m.EnableKeyword("_NORMALMAP"); }
+                if (!string.IsNullOrEmpty(e.ms)) { Tex(m, "_MetallicGlossMap", e.ms); m.EnableKeyword("_METALLICSPECGLOSSMAP"); m.SetFloat("_Metallic", 1f); m.SetFloat("_Smoothness", 1f); } else { m.SetFloat("_Metallic", e.metal); m.SetFloat("_Smoothness", e.smooth); }
+                if (!string.IsNullOrEmpty(e.ao)) { Tex(m, "_OcclusionMap", e.ao); m.EnableKeyword("_OCCLUSIONMAP"); }
+                EditorUtility.SetDirty(m);
+            }
+            AssetDatabase.SaveAssets(); return root.materials.Length;
+        }
+
         static void Tex(Material m, string prop, string file) => m.SetTexture(prop, AssetDatabase.LoadAssetAtPath<Texture2D>($"{G15Paths.Textures}/{file}"));
 
         static void Grime(Material m)   // alpha-blended weathering streaks: unlit-ish, no shadows, drawn after opaque

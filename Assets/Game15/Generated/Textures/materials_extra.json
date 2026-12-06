@@ -1,0 +1,58 @@
+{
+ "materials": [
+  {
+   "name": "g15_ai_A-3001",
+   "albedo": "g15_ai_A-3001_albedo.png",
+   "normal": "",
+   "ms": "",
+   "ao": "",
+   "smooth": 0.3,
+   "metal": 0.0
+  },
+  {
+   "name": "g15_ai_A-3002",
+   "albedo": "g15_ai_A-3002_albedo.png",
+   "normal": "",
+   "ms": "",
+   "ao": "",
+   "smooth": 0.3,
+   "metal": 0.0
+  },
+  {
+   "name": "g15_ai_A-3003",
+   "albedo": "g15_ai_A-3003_albedo.png",
+   "normal": "",
+   "ms": "",
+   "ao": "",
+   "smooth": 0.3,
+   "metal": 0.0
+  },
+  {
+   "name": "g15_lic_oil_drum_PH",
+   "albedo": "g15_lic_oil_drum_PH_albedo.jpg",
+   "normal": "g15_lic_oil_drum_PH_normal.jpg",
+   "ms": "g15_lic_oil_drum_PH_ms.png",
+   "ao": "",
+   "smooth": 1.0,
+   "metal": 1.0
+  },
+  {
+   "name": "g15_lic_plastic_chair_PH",
+   "albedo": "g15_lic_plastic_chair_PH_albedo.jpg",
+   "normal": "g15_lic_plastic_chair_PH_normal.jpg",
+   "ms": "g15_lic_plastic_chair_PH_ms.png",
+   "ao": "",
+   "smooth": 1.0,
+   "metal": 1.0
+  },
+  {
+   "name": "g15_lic_ceiling_fan_PH",
+   "albedo": "g15_lic_ceiling_fan_PH_albedo.jpg",
+   "normal": "g15_lic_ceiling_fan_PH_normal.jpg",
+   "ms": "g15_lic_ceiling_fan_PH_ms.png",
+   "ao": "",
+   "smooth": 1.0,
+   "metal": 1.0
+  }
+ ]
+}

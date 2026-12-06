@@ -86,6 +86,10 @@ with timed("lods_export"):
     st = common.stats([ob]); path = os.path.join(args.out, f"{args.id}_{args.name}.fbx")
     for o in exp: o.data.materials.clear(); o.data.materials.append(mat_lo)
     common.export_fbx(path, exp)
+try:   # LOD0 as OBJ (builder axes) for CoACD collision decomposition
+    bpy.ops.object.select_all(action='DESELECT'); exp[0].select_set(True); bpy.context.view_layer.objects.active = exp[0]
+    bpy.ops.wm.obj_export(filepath=path.replace(".fbx", "_lod0.obj"), export_selected_objects=True, forward_axis='Y', up_axis='Z', export_materials=False)
+except Exception as _e: print("obj export failed", _e)
 side = {"id": args.id, "name": args.name, "origin": "ai-generated", "generator": f"{args.model} -> Tools/ai/blender_cleanup.py", "seed": args.seed, "params": {"prompt": args.prompt, "target_height_m": args.height, "target_tris": args.tris, "aspect": args.aspect},
         "stats": st, "lod_tris": tris, "meta": {"raw_tris": raw_tris, "timings_s": T, "albedo": f"g15_ai_{args.id}_albedo.png", "material": f"g15_ai_{args.id}"}, "problems": [], "fbx": os.path.basename(path)}
 T["total"] = round(time.time() - t_all, 2); json.dump(side, open(os.path.join(args.out, f"{args.id}_{args.name}.json"), "w"), indent=2, sort_keys=True)
