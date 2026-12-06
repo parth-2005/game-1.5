@@ -10,7 +10,7 @@ JOBS = {
   "sdxl": dict(repo_id="stabilityai/stable-diffusion-xl-base-1.0", allow_patterns=[
       "model_index.json", "scheduler/*", "tokenizer/*", "tokenizer_2/*", "text_encoder/config.json", "text_encoder/model.fp16.safetensors",
       "text_encoder_2/config.json", "text_encoder_2/model.fp16.safetensors", "unet/config.json", "unet/diffusion_pytorch_model.fp16.safetensors",
-      "vae/config.json", "vae/diffusion_pytorch_model.fp16.safetensors"]),
+      "vae/config.json", "vae/diffusion_pytorch_model.fp16.safetensors", "vae_1_0/config.json", "vae_1_0/diffusion_pytorch_model.fp16.safetensors"]),
 }
 # Stable Fast 3D: gated; needs the owner's Hugging Face login + licence acceptance (done 2026-12-06). Weights only (no sf3d.gif).
 JOBS["sf3d"] = dict(repo_id="stabilityai/stable-fast-3d", allow_patterns=["config.yaml", "model.safetensors", "LICENSE.md"],

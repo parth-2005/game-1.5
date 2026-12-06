@@ -1,0 +1,18 @@
+{
+ "_doc": "E1.2 WS3 evaluation pool (12 of the approved ~25 candidates; spans simple/medium/complex). Prompts use fictional, brand-free objects. Reference photo-style input for image-to-3D models.",
+ "style": "single object centered, three-quarter view, plain white background, soft studio lighting, product photo, high detail, no text, no logo, no people",
+ "assets": [
+  {"id":"P01","name":"oil_drum","cat":"industrial","complexity":"simple","prompt":"a worn blue steel oil drum with ribbed rings, scuffed paint"},
+  {"id":"P02","name":"wooden_pallet","cat":"industrial","complexity":"simple","prompt":"a weathered wooden shipping pallet"},
+  {"id":"P03","name":"dustbin","cat":"street","complexity":"simple","prompt":"a green plastic street dustbin with a hinged lid"},
+  {"id":"P04","name":"plastic_chair","cat":"residential","complexity":"medium","prompt":"a white moulded plastic armchair"},
+  {"id":"P05","name":"steel_almirah","cat":"residential","complexity":"medium","prompt":"a grey painted steel almirah wardrobe with two doors and a small handle"},
+  {"id":"P06","name":"ac_unit","cat":"architectural","complexity":"medium","prompt":"a white wall-mounted split air conditioner outdoor unit with grille fan"},
+  {"id":"P07","name":"rooftop_water_tank","cat":"architectural","complexity":"medium","prompt":"a black cylindrical plastic rooftop water storage tank with a lid"},
+  {"id":"P08","name":"utility_box","cat":"street","complexity":"medium","prompt":"a grey metal street electrical utility box with a hinged door"},
+  {"id":"P09","name":"wooden_bed","cat":"residential","complexity":"medium","prompt":"a teak wooden double bed frame with a carved headboard, no mattress"},
+  {"id":"P10","name":"sofa_set","cat":"residential","complexity":"complex","prompt":"a wooden-framed three-seat sofa with quilted brown cushions"},
+  {"id":"P11","name":"ceiling_fan","cat":"residential","complexity":"complex","prompt":"a three-blade ceiling fan with a downrod, viewed from slightly below"},
+  {"id":"P12","name":"jali_screen","cat":"architectural","complexity":"complex","prompt":"a square decorative perforated stone jali screen panel with geometric lattice pattern"}
+ ]
+}
