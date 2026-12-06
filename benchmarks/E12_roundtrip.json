@@ -1,0 +1,240 @@
+[
+ {
+  "file": "A-0001_wall_solid_2m.fbx",
+  "tris_exported": 36,
+  "tris_reimported": 36,
+  "tris_match": true,
+  "size_reimported": [
+   0.215,
+   2.0,
+   2.8
+  ],
+  "size_expected": [
+   0.215,
+   2.0,
+   2.8
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-0007_stairs_straight_3m.fbx",
+  "tris_exported": 180,
+  "tris_reimported": 180,
+  "tris_match": true,
+  "size_reimported": [
+   1.8,
+   3.0,
+   3.45
+  ],
+  "size_expected": [
+   1.8,
+   3.0,
+   3.45
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-0103_chair_dining.fbx",
+  "tris_exported": 1296,
+  "tris_reimported": 1296,
+  "tris_match": true,
+  "size_reimported": [
+   0.45,
+   0.45,
+   0.95
+  ],
+  "size_expected": [
+   0.45,
+   0.45,
+   0.95
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-0201_wall_in_solid_2m.fbx",
+  "tris_exported": 72,
+  "tris_reimported": 72,
+  "tris_match": true,
+  "size_reimported": [
+   0.285,
+   2.0,
+   2.8
+  ],
+  "size_expected": [
+   0.285,
+   2.0,
+   2.8
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-0203_wall_in_window_2m.fbx",
+  "tris_exported": 456,
+  "tris_reimported": 456,
+  "tris_match": true,
+  "size_reimported": [
+   0.765,
+   2.0,
+   2.8
+  ],
+  "size_expected": [
+   0.765,
+   2.0,
+   2.8
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-0208_balcony_in_2m.fbx",
+  "tris_exported": 264,
+  "tris_reimported": 264,
+  "tris_match": true,
+  "size_reimported": [
+   1.18,
+   1.23,
+   2.0
+  ],
+  "size_expected": [
+   1.18,
+   1.23,
+   2.0
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-0209_parapet_in_2m.fbx",
+  "tris_exported": 48,
+  "tris_reimported": 48,
+  "tris_match": true,
+  "size_reimported": [
+   0.22,
+   1.02,
+   2.0
+  ],
+  "size_expected": [
+   0.22,
+   1.02,
+   2.0
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-1004_building_s4.fbx",
+  "tris_exported": 20434,
+  "tris_reimported": 20434,
+  "tris_match": true,
+  "size_reimported": [
+   7.65,
+   11.3,
+   14.13
+  ],
+  "size_expected": [
+   7.65,
+   11.3,
+   14.13
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-1009_building_s9.fbx",
+  "tris_exported": 39278,
+  "tris_reimported": 39278,
+  "tris_match": true,
+  "size_reimported": [
+   13.3,
+   13.65,
+   14.66
+  ],
+  "size_expected": [
+   13.3,
+   13.65,
+   14.66
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-2005_building_ext_s5.fbx",
+  "tris_exported": 21740,
+  "tris_reimported": 21740,
+  "tris_match": true,
+  "size_reimported": [
+   9.3,
+   11.45,
+   14.66
+  ],
+  "size_expected": [
+   9.3,
+   11.45,
+   14.66
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-3001_oil_drum_AI.fbx",
+  "tris_exported": 2500,
+  "tris_reimported": 2500,
+  "tris_match": true,
+  "size_reimported": [
+   0.741,
+   0.775,
+   0.894
+  ],
+  "size_expected": [
+   0.741,
+   0.775,
+   0.894
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-3201_oil_drum_B.fbx",
+  "tris_exported": 4976,
+  "tris_reimported": 4976,
+  "tris_match": true,
+  "size_reimported": [
+   0.602,
+   0.602,
+   0.879
+  ],
+  "size_expected": [
+   0.602,
+   0.602,
+   0.879
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-3401_oil_drum_PH.fbx",
+  "tris_exported": 1473,
+  "tris_reimported": 1473,
+  "tris_match": true,
+  "size_reimported": [
+   0.634,
+   0.639,
+   0.93
+  ],
+  "size_expected": [
+   0.634,
+   0.639,
+   0.93
+  ],
+  "size_match": true
+ },
+ {
+  "file": "A-3403_ceiling_fan_PH.fbx",
+  "tris_exported": 16356,
+  "tris_reimported": 16356,
+  "tris_match": true,
+  "size_reimported": [
+   0.516,
+   1.463,
+   1.463
+  ],
+  "size_expected": [
+   0.516,
+   1.463,
+   1.463
+  ],
+  "size_match": true
+ }
+]

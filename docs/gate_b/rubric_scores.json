@@ -1,0 +1,11 @@
+{"_doc": "Agent self-assessment against the approved 1-5 rubric (1 greybox, 2 textured prototype, 3 believable game-ready, 4 GTA IV-adjacent, 5 exceeds). Evidence images in docs/gate_b/. Owner scoring at Gate B is authoritative.",
+ "categories": ["silhouette/massing", "facade depth & detail", "material richness", "weathering/age", "interior dressing", "coherence/identity", "variety across lineup"],
+ "E1.1 baseline": [1.5, 1.5, 2.5, 1.5, 2.0, 2.0, 1.5],
+ "E1.2 kit v2": [3.0, 3.0, 3.0, 2.5, 2.0, 3.5, 3.0],
+ "evidence": {"silhouette/massing": "lineup_front/back.jpg: 4 building kinds, 8x12..12x14 m, 1-4 storeys, flat parapet + tile roofs, balconies, porches; still box-like massing (no L/T footprints)",
+              "facade depth & detail": "kit_v2_details.jpg: reveals, chajjas, grilles, louvres, granite sills/steps, cornice, plinth; no ornament/relief beyond that",
+              "material richness": "20 CC0-based materials, 6 colour washes, teak/granite/RCC/tile; no per-instance dirt variation beyond decals",
+              "weathering/age": "grime decals + weathered Plaster007 texture; streaks are subtle; no rust/peeling/biological growth overlays; ground is a placeholder plane",
+              "interior dressing": "tile floors, teak frames, E1.1 blocky furniture (colour variants only); no fans/curtains/switchboards/false-ceiling; licensed/Blender props exist but are not yet placed",
+              "coherence/identity": "consistent western-Indian coastal vocabulary across all kinds; no signage/street furniture/compound walls yet",
+              "variety across lineup": "palette, kind, footprint, roof and balcony variation; still one kit and one proportion system"}}
