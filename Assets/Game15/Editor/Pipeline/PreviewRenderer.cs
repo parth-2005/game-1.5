@@ -17,27 +17,21 @@ namespace Game15.Editor
     {
         struct View { public string name; public Vector3 pos, look; public float fov; public View(string n, Vector3 p, Vector3 l, float f = 65) { name = n; pos = p; look = l; fov = f; } }
 
-        static readonly View[] HouseViews =
+        static readonly View[] ExteriorViews =
         {
-            new View("ext_front_left",  new Vector3(-7, 3.5f, -10), new Vector3(4, 3.2f, 4)),
-            new View("ext_front_right", new Vector3(15, 3.5f, -10), new Vector3(4, 3.2f, 4)),
-            new View("ext_back_left",   new Vector3(-7, 3.5f, 18), new Vector3(4, 3.2f, 4)),
-            new View("ext_front_door",  new Vector3(3, 1.7f, -5), new Vector3(3, 1.5f, 0), 70),
-            new View("int_living",      new Vector3(0.6f, 1.6f, 0.6f), new Vector3(3.2f, 1.0f, 3.0f), 80),
-            new View("int_kitchen",     new Vector3(4.5f, 1.6f, 0.5f), new Vector3(6.8f, 1.0f, 2.6f), 80),
-            new View("int_hall_stairs", new Vector3(3.5f, 1.6f, 4.6f), new Vector3(0.8f, 1.6f, 7.0f), 80),
-            new View("int_study",       new Vector3(7.5f, 1.6f, 4.5f), new Vector3(5.5f, 1.0f, 7.0f), 80),
-            new View("up_bedroom_a",    new Vector3(3.0f, 4.6f, 3.4f), new Vector3(1.0f, 3.7f, 1.2f), 80),
-            new View("up_bedroom_b",    new Vector3(4.5f, 4.6f, 0.5f), new Vector3(6.8f, 3.8f, 2.0f), 80),
+            new View("ext_front_left",  new Vector3(-8, 3.5f, -11), new Vector3(4, 3.2f, 5)),
+            new View("ext_front_right", new Vector3(16, 3.5f, -11), new Vector3(4, 3.2f, 5)),
+            new View("ext_back_left",   new Vector3(-8, 3.5f, 21), new Vector3(4, 3.2f, 5)),
+            new View("ext_back_right",  new Vector3(16, 3.5f, 21), new Vector3(4, 3.2f, 5)),
         };
 
-        static Camera MakeCam()
+        public static Camera MakeCam()
         {
             var go = new GameObject("PreviewCam"); var c = go.AddComponent<Camera>(); c.nearClipPlane = 0.05f; c.farClipPlane = 300; c.clearFlags = CameraClearFlags.Skybox;
             go.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = true; return c;
         }
 
-        static void Shot(Camera cam, string path, int w, int h)
+        public static void Shot(Camera cam, string path, int w, int h)
         {
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = 1 };
             QualitySettings.streamingMipmapsActive = false;   // capture must not depend on async mip streaming
@@ -54,16 +48,34 @@ namespace Game15.Editor
         {
             try
             {
-                string scenePath = new CommandLine(Environment.GetCommandLineArgs()).Get("scenepath", HouseGenerator.ScenePath);
-                EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
-                string dir = Out("Captures/house"); var cam = MakeCam();
-                // open one interior door for the open-state check
-                foreach (var d in UnityEngine.Object.FindObjectsByType<Door>(FindObjectsSortMode.None)) { if (d.transform.position.y < 0.5f && d.transform.position.z > 3.9f && d.transform.position.z < 4.1f) d.SetOpen(true, true); }
-                foreach (var v in HouseViews)
+                var cl = new CommandLine(Environment.GetCommandLineArgs());
+                EditorSceneManager.OpenScene(cl.Get("scenepath", HouseGenerator.ScenePath), OpenSceneMode.Single);
+                var lay = JsonUtility.FromJson<HouseGenerator.Layout>(File.ReadAllText(cl.Get("layout", HouseGenerator.LayoutPath)));
+                string dir = Out("Captures/house"); var cam = MakeCam(); Physics.SyncTransforms(); int n = 0;
+                foreach (var v in ExteriorViews) { cam.transform.position = v.pos; cam.transform.LookAt(v.look); cam.fieldOfView = v.fov; Shot(cam, $"{dir}/{v.name}.png", 1920, 1080); n++; }
+                // front door: closed, then open (instant), from outside
+                Door front = null; foreach (var d in UnityEngine.Object.FindObjectsByType<Door>(FindObjectsSortMode.None)) if (d.transform.position.y < 0.1f && Mathf.Abs(d.transform.position.z) < 0.01f) front = d;
+                if (front != null)
                 {
-                    cam.transform.position = v.pos; cam.transform.LookAt(v.look); cam.fieldOfView = v.fov; Shot(cam, $"{dir}/{v.name}.png", 1920, 1080);
+                    var c0 = front.transform.position + new Vector3(0.5f, 0, 0); cam.fieldOfView = 70;
+                    cam.transform.position = c0 + new Vector3(0.3f, 1.7f, -4.5f); cam.transform.LookAt(c0 + new Vector3(0, 1.2f, 0)); Shot(cam, $"{dir}/ext_front_door_closed.png", 1920, 1080);
+                    front.SetOpen(true, true); Physics.SyncTransforms(); Shot(cam, $"{dir}/ext_front_door_open.png", 1920, 1080); front.SetOpen(false, true); Physics.SyncTransforms(); n += 2;
                 }
-                Debug.Log($"[G15:preview] {HouseViews.Length} views -> {dir}");
+                // one collision-free eye-height view per room: try the four corners, look at the room centre
+                foreach (var r in lay.rooms)
+                {
+                    float y = r.st * 3f; var centre = new Vector3((r.x0 + r.x1) / 2, y + 1.0f, (r.z0 + r.z1) / 2); bool done = false;
+                    foreach (var (fx, fz) in new[] { (0f, 0f), (1f, 1f), (1f, 0f), (0f, 1f) })
+                    {
+                        var p = new Vector3(Mathf.Lerp(r.x0 + 0.5f, r.x1 - 0.5f, fx), y + 1.6f, Mathf.Lerp(r.z0 + 0.5f, r.z1 - 0.5f, fz));
+                        if (Physics.CheckSphere(p, 0.35f) || Physics.CheckCapsule(p - Vector3.up * 1.1f, p, 0.3f)) continue;
+                        cam.transform.position = p; cam.transform.LookAt(centre); cam.fieldOfView = 80; Shot(cam, $"{dir}/room_{r.name}.png", 1920, 1080); n++; done = true; break;
+                    }
+                    if (!done) Debug.LogWarning($"[G15:preview] no collision-free camera for room {r.name}");
+                }
+                // stairs from the foot landing
+                cam.transform.position = new Vector3(1.0f, 1.6f, 9.4f); cam.transform.LookAt(new Vector3(1.0f, 2.2f, 5.0f)); cam.fieldOfView = 75; Shot(cam, $"{dir}/stairs_from_foot.png", 1920, 1080); n++;
+                Debug.Log($"[G15:preview] {n} views -> {dir}");
                 EditorApplication.Exit(0);
             }
             catch (Exception e) { Debug.LogError("[G15:preview] " + e); EditorApplication.Exit(1); }

@@ -11,8 +11,10 @@ using UnityEngine.TestTools;
 namespace Game15.Tests
 {
     /// <summary>Physical traversal: bake a navmesh over the house colliders, then walk a real CharacterController along the paths.</summary>
-    public class HouseTraversalTests
+    /// <summary>Shared traversal checks; one concrete fixture per assembly route so both houses face identical acceptance tests.</summary>
+    public abstract class HouseTraversalBase
     {
+        protected abstract string ScenePath { get; }
         static readonly (string name, Vector3 pos)[] Destinations =
         {
             ("living", new Vector3(2.0f, 0.1f, 1.8f)), ("kitchen", new Vector3(6.2f, 0.1f, 3.2f)), ("hall", new Vector3(3.2f, 0.1f, 5.5f)), ("study", new Vector3(7.0f, 0.1f, 5.0f)),
@@ -21,7 +23,7 @@ namespace Game15.Tests
 
         IEnumerator Load()
         {
-            yield return SceneManager.LoadSceneAsync("Assets/Game15/Scenes/E1_House.unity", LoadSceneMode.Single);
+            yield return SceneManager.LoadSceneAsync(ScenePath, LoadSceneMode.Single);
             yield return null;
             var player = GameObject.Find("Player"); if (player != null) Object.Destroy(player);   // we drive our own walker
             yield return null;
@@ -88,15 +90,7 @@ namespace Game15.Tests
             yield return Load();
             foreach (var d in Object.FindObjectsByType<Door>(FindObjectsSortMode.None)) d.SetOpen(true, true);
             Physics.SyncTransforms(); for (int i = 0; i < 10; i++) yield return null;
-            {   // fine ASCII zoom of the (2.5,0,4.0) partition doorway: '#' navmesh, 'C' collider (non-ground) present, '.' neither
-                var sb = new System.Text.StringBuilder("\nZOOM x 1.6..3.6 (cols, 0.05) / z 5.0..3.0 (rows)\n");
-                for (float z = 5.0f; z >= 3.0f; z -= 0.05f) { for (float x = 1.6f; x <= 3.6f; x += 0.05f)
-                    { bool nm = NavMesh.SamplePosition(new Vector3(x, 0.02f, z), out _, 0.03f, _filter); bool col = Physics.CheckBox(new Vector3(x, 1.0f, z), new Vector3(0.02f, 0.5f, 0.02f)); sb.Append(nm ? '#' : (col ? 'C' : '.')); } sb.Append('\n'); }
-                Debug.Log(sb.ToString());
-                foreach (var cx in Physics.OverlapBox(new Vector3(3.3f, 1.0f, 4.35f), new Vector3(0.2f, 0.5f, 0.1f)))
-                    Debug.Log($"[BLOCKER] {cx.name} parent={cx.transform.parent?.name} root={cx.transform.root.name} id={cx.GetComponentInParent<Game15.Core.AssetId>()?.id} bounds={cx.bounds}");
-            }
-            DumpNavMesh("Captures/navmesh_ground.png", 0f, 1.5f); DumpNavMesh("Captures/navmesh_upper.png", 2.5f, 3.5f);
+            DumpNavMesh($"Captures/navmesh_{GetType().Name}_ground.png", 0f, 1.5f); DumpNavMesh($"Captures/navmesh_{GetType().Name}_upper.png", 2.5f, 3.5f);
             var bad = new List<string>(); int n = 0;
             foreach (var d in Object.FindObjectsByType<Door>(FindObjectsSortMode.None))
             {
@@ -160,4 +154,7 @@ namespace Game15.Tests
             Assert.Greater(cc.transform.position.z, 0.6f, "open door must allow passage");
         }
     }
+
+    public sealed class HouseTraversal_ModularRoute : HouseTraversalBase { protected override string ScenePath => "Assets/Game15/Scenes/E1_House.unity"; }
+    public sealed class HouseTraversal_BlenderRoute : HouseTraversalBase { protected override string ScenePath => "Assets/Game15/Scenes/E1_House_Blender.unity"; }
 }

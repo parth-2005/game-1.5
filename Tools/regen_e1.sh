@@ -12,6 +12,9 @@ step blender_kit     blender -b --python ArtSource/Scripts/build_kit.py -- --out
 step layout          python3 ArtSource/Scripts/house_layout.py --seed "$SEED" --out ArtSource/layouts/house_01.json
 step unity_pipeline  U Game15.Editor.AssetPipeline.RunCli pipeline
 step unity_house     U Game15.Editor.HouseGenerator.GenerateCli house
+step blender_house_b blender -b --python ArtSource/Scripts/build_house_blender.py -- --layout ArtSource/layouts/house_01.json --out Assets/Game15/Generated/Models --seed "$SEED"
+step unity_pipeline_b U Game15.Editor.AssetPipeline.RunCli pipeline_b
+step unity_house_b   U Game15.Editor.HouseGenerator.GenerateBlenderRoute house_b
 if [ $CAPTURE = 1 ]; then
   step capture_views      U Game15.Editor.PreviewRenderer.HouseViewsCli preview_views
   step capture_turntables U Game15.Editor.PreviewRenderer.TurntablesCli preview_turn

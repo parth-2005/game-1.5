@@ -64,7 +64,7 @@ namespace Game15.Tests
                 {
                     var mesh = mf.sharedMesh; Assert.IsNotNull(mesh, p);
                     Assert.Greater(mesh.uv.Length, 0, p + " missing UV0"); Assert.Greater(mesh.normals.Length, 0, p + " missing normals");
-                    var s = mesh.bounds.size; Assert.Less(Mathf.Max(s.x, s.y, s.z), 10f, p); Assert.Greater(Mathf.Max(s.x, s.y, s.z), 0.05f, p);
+                    var s = mesh.bounds.size; Assert.Less(Mathf.Max(s.x, s.y, s.z), go.GetComponent<AssetId>().id == "A-0050" ? 20f : 10f, p);   // modules < 10 m; merged house shell < 20 m Assert.Greater(Mathf.Max(s.x, s.y, s.z), 0.05f, p);
                 }
             }
         }

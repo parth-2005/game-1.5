@@ -105,12 +105,13 @@ def build(seed):
     # ---- furniture: seeded constraint placement (against walls, door keep-outs, aisle clearance) ----
     FP = {"A-0101": (1.6, 2.0), "A-0102": (1.6, 0.9), "A-0103": (0.45, 0.45), "A-0104": (2.1, 0.9), "A-0105": (0.9, 0.3),
           "A-0106": (2.4, 0.6), "A-0107": (1.2, 0.63), "A-0108": (0.36, 0.36)}      # (extent along local X, along local Z)
-    AISLE = 0.45
+    AISLE = 0.7   # > agent diameter (0.6 m): narrower aisles create pockets agents cannot enter (found by the variation test)
     ROOMS = {  # name: (x0, z0, x1, z1, storey) inner faces
         "living": (0.1, 0.1, 3.9, 3.9, 0), "kitchen": (4.1, 0.1, 7.9, 3.9, 0), "hall": (2.1, 4.1, 3.9, 9.9, 0), "study": (4.1, 4.1, 7.9, 9.9, 0),
         "bed_a": (0.1, 0.1, 3.9, 3.9, 1), "bed_b": (4.1, 0.1, 7.9, 3.9, 1), "bed_c": (4.1, 4.1, 7.9, 9.9, 1), "landing": (2.1, 4.1, 3.9, 9.9, 1)}
-    ITEMS = {"living": ["A-0104", "A-0105", "A-0108"], "kitchen": ["A-0106", "dining"], "hall": ["A-0107"], "study": ["A-0105", "A-0102", "A-0103"],
-             "bed_a": ["A-0101", "A-0107", "A-0108"], "bed_b": ["A-0101", "A-0107"], "bed_c": ["A-0105", "A-0102", "A-0103"], "landing": ["A-0105", "A-0108"]}
+    # trailing "?" = optional: may be dropped when it does not fit (recorded in "degraded"); everything else is required
+    ITEMS = {"living": ["A-0104", "A-0105", "A-0108?"], "kitchen": ["A-0106", "dining"], "hall": ["A-0107"], "study": ["A-0105", "A-0102", "A-0103"],
+             "bed_a": ["A-0101", "A-0107?", "A-0108?"], "bed_b": ["A-0101", "A-0107?"], "bed_c": ["A-0105", "A-0102", "A-0103"], "landing": ["A-0105", "A-0108?"]}
     zones = []   # (storey, x0, z0, x1, z1) keep-outs around every door: opening width 1.3 x (swing 0.9 + 0.1) either side
     for pl in P:
         if pl.get("door"):
@@ -140,24 +141,36 @@ def build(seed):
         if side == "N": x = x0 + w/2 + t * (x1 - x0 - w); return x, z1 - d/2, 0
         if side == "W": z = z0 + w/2 + t * (z1 - z0 - w); return x0 + d/2, z, 270
         z = z0 + w/2 + t * (z1 - z0 - w); return x1 - d/2, z, 90
+    degraded = []
+    def dining_groups(tx, tz):
+        return [("full", [("A-0102", tx, tz, 0), ("A-0103", tx - 0.4, tz - 0.62, 180), ("A-0103", tx + 0.4, tz - 0.62, 180), ("A-0103", tx - 0.4, tz + 0.62, 0), ("A-0103", tx + 0.4, tz + 0.62, 0)]),
+                ("two_chairs", [("A-0102", tx, tz, 0), ("A-0103", tx, tz - 0.62, 180), ("A-0103", tx, tz + 0.62, 0)]),
+                ("table_only", [("A-0102", tx, tz, 0)])]
     for room, items in ITEMS.items():
         st = ROOMS[room][4]; y = st * S
         for it in items:
-            for _ in range(400):
-                if it == "dining":
-                    x0, z0, x1, z1, _s = ROOMS[room]; tx = r.uniform(x0 + 1.2, x1 - 1.2); tz = r.uniform(z0 + 1.2, z1 - 1.2)
-                    grp = [("A-0102", tx, tz, 0), ("A-0103", tx - 0.4, tz - 0.62, 180), ("A-0103", tx + 0.4, tz - 0.62, 180), ("A-0103", tx - 0.4, tz + 0.62, 0), ("A-0103", tx + 0.4, tz + 0.62, 0)]
-                else:
-                    x, z, yaw = wall_candidate(room, it); grp = [(it, x, z, yaw)]
-                boxes = [box(a, x, z, yw) for a, x, z, yw in grp]
-                if all(ok(room, [bx]) for bx in boxes):
-                    for (a, x, z, yw), bx in zip(grp, boxes): placed[room].append((a, (x, z, yw), bx)); add(a, x, y, z, yw)
-                    break
-            else: skipped.append(f"{room}:{it}")
+            optional = it.endswith("?"); it = it.rstrip("?")
+            placed_ok = False
+            for variant in range(3 if it == "dining" else 1):
+                for _ in range(300):
+                    if it == "dining":
+                        x0, z0, x1, z1, _s = ROOMS[room]; tx = r.uniform(x0 + 1.0, x1 - 1.0); tz = r.uniform(z0 + 1.0, z1 - 1.0)
+                        label, grp = dining_groups(tx, tz)[variant]
+                    else:
+                        x, z, yaw = wall_candidate(room, it); grp = [(it, x, z, yaw)]; label = "full"
+                    boxes = [box(a, x, z, yw) for a, x, z, yw in grp]
+                    if all(ok(room, [bx]) for bx in boxes):
+                        for (a, x, z, yw), bx in zip(grp, boxes): placed[room].append((a, (x, z, yw), bx)); add(a, x, y, z, yw)
+                        if label != "full": degraded.append(f"{room}:dining->{label}")
+                        placed_ok = True; break
+                if placed_ok: break
+            if not placed_ok:
+                (degraded if optional else skipped).append(f"{room}:{it}" + (" (optional, dropped)" if optional else ""))
     for (x, z, y) in ((2, 2, 0), (6, 2, 0), (3, 7, 0), (6, 7, 0), (2, 2, S), (6, 2, S), (3, 7, S), (6, 7, S)):
-        lights.append({"pos": [x, y + 2.4, z], "range": 6.0, "intensity": 0.9, "color": [1.0, 0.86, 0.68]})
-    return {"seed": seed, "footprint_m": [N*M, NZ*M], "storeys": 2, "roof_rise": rise, "placements": P, "lights": lights, "skipped_items": skipped}
+        lights.append({"pos": [x, y + 2.5, z], "range": 6.0, "intensity": 0.4, "color": [1.0, 0.86, 0.68]})
+    return {"seed": seed, "footprint_m": [N*M, NZ*M], "storeys": 2, "roof_rise": rise, "placements": P, "lights": lights, "skipped_items": skipped, "degraded": degraded,
+            "rooms": [{"name": n, "x0": v[0], "z0": v[1], "x1": v[2], "z1": v[3], "st": v[4]} for n, v in ROOMS.items()]}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--seed", type=int, default=1); ap.add_argument("--out", required=True); a = ap.parse_args()
-    d = build(a.seed); json.dump(d, open(a.out, "w"), indent=1, sort_keys=True); print("placements", len(d["placements"]), "skipped", d["skipped_items"], "->", a.out)
+    d = build(a.seed); json.dump(d, open(a.out, "w"), indent=1, sort_keys=True); print("placements", len(d["placements"]), "skipped", d["skipped_items"], "degraded", d["degraded"], "->", a.out)

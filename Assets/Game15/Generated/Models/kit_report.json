@@ -10,7 +10,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.061,
+      "seconds": 0.062,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -171,7 +171,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.026,
+      "seconds": 0.027,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -207,7 +207,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.026,
+      "seconds": 0.027,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -248,7 +248,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.026,
+      "seconds": 0.027,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -285,7 +285,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.027,
+      "seconds": 0.026,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -434,7 +434,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.026,
+      "seconds": 0.028,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -470,7 +470,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.048,
+      "seconds": 0.047,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -506,7 +506,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.048,
+      "seconds": 0.047,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -552,7 +552,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.057,
+      "seconds": 0.056,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -588,7 +588,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.051,
+      "seconds": 0.05,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -624,7 +624,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.027,
+      "seconds": 0.028,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -696,7 +696,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.026,
+      "seconds": 0.027,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -743,7 +743,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.03,
+      "seconds": 0.032,
       "seed": 1,
       "stats": {
         "bbox_max": [
@@ -779,7 +779,7 @@
       "origin": "procedural",
       "params": {},
       "problems": [],
-      "seconds": 0.026,
+      "seconds": 0.027,
       "seed": 1,
       "stats": {
         "bbox_max": [

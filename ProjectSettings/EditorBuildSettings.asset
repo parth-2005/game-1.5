@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Game15/Scenes/E1_House.unity
     guid: c4fc26244ffc3a81bba9490810e8ed60
   - enabled: 1
+    path: Assets/Game15/Scenes/E1_House_Blender.unity
+    guid: d88d225aa675c7b4089af8f6913e0ee2
+  - enabled: 1
     path: Assets/Game15/Scenes/Baseline_Empty.unity
     guid: 9302b022ebb484a428e070b08ec1cb25
   m_configObjects:

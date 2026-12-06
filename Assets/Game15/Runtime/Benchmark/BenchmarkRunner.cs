@@ -28,6 +28,8 @@ namespace Game15.Benchmark
         public Transform cameraRig;
         /// <summary>Route waypoints (closed loop). If empty, a default circular orbit is used.</summary>
         public Vector3[] route = Array.Empty<Vector3>();
+        /// <summary>Used instead of <see cref="route"/> when the scenario name contains "interior"; the camera looks ahead along the route.</summary>
+        public Vector3[] routeInterior = Array.Empty<Vector3>();
         public Vector3 routeLookAt = new Vector3(0, 1.5f, 0);
 
         readonly List<float> _frameMs = new List<float>(1 << 16);
@@ -46,6 +48,7 @@ namespace Game15.Benchmark
                 Config = BenchConfig.FromCommandLine(cl);
                 // The IMGUI panel allocates every frame; keep it out of measurements unless explicitly requested.
                 var panel = GetComponent<DebugPanel>(); if (panel != null) panel.visible = cl.Has("panel");
+                foreach (var w in FindObjectsByType<Game15.Interaction.DebugWalker>(FindObjectsSortMode.None)) w.enabled = false;   // the benchmark drives the camera
                 DontDestroyOnLoad(gameObject);
                 StartCoroutine(Run());
             }
@@ -133,24 +136,26 @@ namespace Game15.Benchmark
             if (new CommandLine(Environment.GetCommandLineArgs()).Has("bench")) Application.Quit(code);
         }
 
+        static Vector3 Eval(Vector3[] pts, float u)
+        {
+            u = Mathf.Repeat(u, 1f) * pts.Length; int i = Mathf.FloorToInt(u) % pts.Length;
+            return Vector3.Lerp(pts[i], pts[(i + 1) % pts.Length], u - Mathf.Floor(u));
+        }
+
         void DriveRoute(float t)
         {
             var tr = cameraRig != null ? cameraRig : (Camera.main != null ? Camera.main.transform : null);
             if (tr == null) return;
-            Vector3 p;
-            if (route != null && route.Length >= 2)
+            var pts = (Config.scenario != null && Config.scenario.Contains("interior") && routeInterior.Length >= 2) ? routeInterior : route;
+            float loop = Mathf.Max(1f, Config.durationSec);
+            if (pts != null && pts.Length >= 2)
             {
-                float loop = Mathf.Max(1f, Config.durationSec);
-                float u = Mathf.Repeat(t / loop, 1f) * route.Length;
-                int i = Mathf.FloorToInt(u) % route.Length;
-                p = Vector3.Lerp(route[i], route[(i + 1) % route.Length], u - Mathf.Floor(u));
+                tr.position = Eval(pts, t / loop);
+                tr.LookAt(Eval(pts, (t + 1.0f) / loop) + new Vector3(0, -0.15f, 0));   // look ~1 s ahead along the route
+                return;
             }
-            else
-            {
-                float a = t / 30f * Mathf.PI * 2f;
-                p = new Vector3(Mathf.Cos(a) * 25f, 6f, Mathf.Sin(a) * 25f);
-            }
-            tr.position = p;
+            float a = t / 30f * Mathf.PI * 2f;
+            tr.position = new Vector3(routeLookAt.x + Mathf.Cos(a) * 25f, 6f, routeLookAt.z + Mathf.Sin(a) * 25f);
             tr.LookAt(routeLookAt);
         }
 

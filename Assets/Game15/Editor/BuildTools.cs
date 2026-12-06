@@ -22,7 +22,10 @@ namespace Game15.Editor
                 ProjectConfigurator.Apply();
                 // Never regenerate tracked scenes as a side effect of a build; just make sure the build list is right.
                 if (!File.Exists(SceneGenerator.BaselinePath)) SceneGenerator.GenerateBaseline();
-                else EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(SceneGenerator.BaselinePath, true) };
+                // Every generated scene that exists goes in the player (order: E1 modular, E1 Blender route, baseline); first = default scene.
+                var list = new System.Collections.Generic.List<string>();
+                foreach (var sp in new[] { "Assets/Game15/Scenes/E1_House.unity", "Assets/Game15/Scenes/E1_House_Blender.unity", SceneGenerator.BaselinePath }) if (File.Exists(sp)) list.Add(sp);
+                EditorBuildSettings.scenes = list.ConvertAll(sp => new EditorBuildSettingsScene(sp, true)).ToArray();
                 Directory.CreateDirectory("Assets/Resources");
                 File.WriteAllText("Assets/Resources/buildinfo.txt", GitCommit() + (dev ? "-dev" : ""));
                 AssetDatabase.Refresh();
@@ -30,7 +33,7 @@ namespace Game15.Editor
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 var opts = new BuildPlayerOptions
                 {
-                    scenes = new[] { SceneGenerator.BaselinePath },
+                    scenes = System.Array.ConvertAll(EditorBuildSettings.scenes, sc => sc.path),
                     locationPathName = path,
                     target = BuildTarget.StandaloneLinux64,
                     options = dev ? BuildOptions.Development | BuildOptions.AllowDebugging : BuildOptions.None

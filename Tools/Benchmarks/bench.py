@@ -41,7 +41,7 @@ def sample_smi(stop, rows):
 def run_trial(a, fps, trial, outdir):
     exe = str((ROOT / a.build).resolve())
     shot = str(outdir / f"trial{trial}" / "final.png")
-    cmd = [exe, "-g15-bench", "-g15-scenario", a.scenario, "-g15-seed", str(a.seed), "-g15-trial", str(trial),
+    cmd = [exe, "-g15-bench", *(["-g15-scene", a.scene] if a.scene else []), "-g15-scenario", a.scenario, "-g15-seed", str(a.seed), "-g15-trial", str(trial),
            "-g15-warmup", str(a.warmup), "-g15-duration", str(a.duration), "-g15-fps", str(fps), "-g15-vsync", str(a.vsync),
            "-g15-out", str(outdir), "-g15-screenshot", shot, "-logFile", str(outdir / f"trial{trial}.player.log")]
     idle = smi_once(); idle_used = float(idle[1])
@@ -76,7 +76,7 @@ def main():
     ap.add_argument("--id", required=True); ap.add_argument("--build", default="Builds/Linux/Game15.x86_64")
     ap.add_argument("--trials", type=int, default=3); ap.add_argument("--duration", type=float, default=120)
     ap.add_argument("--warmup", type=float, default=10); ap.add_argument("--scenario", default="baseline_empty")
-    ap.add_argument("--seed", type=int, default=1); ap.add_argument("--fps", default="0,60"); ap.add_argument("--vsync", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=1); ap.add_argument("--scene", default=""); ap.add_argument("--fps", default="0,60"); ap.add_argument("--vsync", type=int, default=0)
     a = ap.parse_args()
     env = env_info()
     result = {"id": a.id, "args": vars(a), "env": env, "runs": {}}

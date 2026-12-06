@@ -1,0 +1,36 @@
+{
+    "modular": {
+        "route": "A: Unity modular assembly",
+        "prefab": "Assets/Game15/Generated/Prefabs/House_Modular.prefab",
+        "gameObjects": 364,
+        "meshRenderers": 177,
+        "uniqueMeshes": 24,
+        "uniqueMaterials": 11,
+        "meshColliders": 123,
+        "boxColliders": 36,
+        "doors": 10,
+        "trianglesDrawn": 22236,
+        "uniqueMeshTriangles": 6848,
+        "uniqueMeshVertices": 9384,
+        "uniqueMeshBytes": 1173984,
+        "prefabFileBytes": 470448,
+        "lodGroups": 9
+    },
+    "blenderShell": {
+        "route": "B: Blender merged shell",
+        "prefab": "Assets/Game15/Generated/Prefabs/House_BlenderShell.prefab",
+        "gameObjects": 114,
+        "meshRenderers": 52,
+        "uniqueMeshes": 14,
+        "uniqueMaterials": 11,
+        "meshColliders": 1,
+        "boxColliders": 33,
+        "doors": 10,
+        "trianglesDrawn": 21233,
+        "uniqueMeshTriangles": 13009,
+        "uniqueMeshVertices": 21875,
+        "uniqueMeshBytes": 2630508,
+        "prefabFileBytes": 130080,
+        "lodGroups": 9
+    }
+}
