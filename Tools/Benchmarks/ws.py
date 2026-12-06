@@ -21,12 +21,17 @@ def configs(which):
             for n in (10, 50, 100):
                 for route in ("vis", "street") + (("enter",) if rep in "MJ" else ()): out.append((f"V{rep}{n}_{route}_cap60", dict(rep=rep, n=n, route=route, extra=[], mode=(60, 0), scene="Stress2")))
         return out
+    if which == "ws5":   # lighting-element cost at a realistic load (50 v2 buildings, street route, merged shell + inactive interiors), 60 FPS cap only
+        tog = {"basic": [], "trilight": ["-g15-trilight", "1"], "grade": ["-g15-grade", "1"], "improved_no_ssao": ["-g15-trilight", "1", "-g15-grade", "1"]}   # SSAO excluded: renderer feature added programmatically broke player rendering (NullReference); see log
+        for route in ("street", "enter"):
+            for k, v in tog.items(): out.append((f"L50_{route}_{k}", dict(rep="J", n=50, route=route, extra=v, mode=(60, 0), scene="Stress2")))
+        return out
     if which == "ws1j":   # merged shell + inactive interiors (proximity activation): the candidate open-world representation
         for n in (10, 50, 100):
             for route in ("vis", "street", "enter"):
                 out.append((f"J{n}_{route}_cap60", dict(rep="J", n=n, route=route, extra=[], mode=(60,0))))   # owner direction: 60 FPS only
         return out
-    if which not in ("ws1", "ws0", "ws1rep", "ws2"): raise SystemExit("unknown set " + which)
+    if which not in ("ws1", "ws0", "ws1rep", "ws2", "ws5"): raise SystemExit("unknown set " + which)
     if which == "ws1rep":   # representative 24/30 FPS cap checks
         for rep, n, route in [("F",25,"street"),("I",25,"street"),("E",100,"vis"),("I",100,"vis")]:
             for m in [(24,0),(30,0)]: out.append((f"{rep}{n}_{route}_cap{m[0]}", dict(rep=rep, n=n, route=route, extra=[], mode=m)))

@@ -86,6 +86,21 @@ namespace Game15.Benchmark
                 
             }
             if (cl.Has("mainshadow") && cl.GetInt("mainshadow", 1) == 0) { foreach (var dl in FindObjectsByType<Light>(FindObjectsSortMode.None)) if (dl.type == LightType.Directional) dl.shadows = LightShadows.None; sb.Append("mainshadow=0 "); }
+            // WS5 lighting elements (60 FPS cost measurement): -g15-ssao 0|1, -g15-grade 0|1, -g15-trilight 0|1
+            if (cl.Has("trilight") && cl.GetInt("trilight", 0) == 1) { RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight; RenderSettings.ambientSkyColor = new Color(0.52f, 0.62f, 0.78f); RenderSettings.ambientEquatorColor = new Color(0.50f, 0.47f, 0.42f); RenderSettings.ambientGroundColor = new Color(0.22f, 0.19f, 0.16f); sb.Append("trilight=1 "); }
+            if (cl.Has("grade") && cl.GetInt("grade", 0) == 1)
+            {
+                var vol = FindFirstObjectByType<UnityEngine.Rendering.Volume>(); if (vol != null && vol.profile != null)
+                {
+                    var wb = vol.profile.Add<UnityEngine.Rendering.Universal.WhiteBalance>(); wb.temperature.Override(12f); var ca = vol.profile.Add<UnityEngine.Rendering.Universal.ColorAdjustments>(); ca.contrast.Override(12f); ca.saturation.Override(8f); ca.postExposure.Override(0.1f);
+                    var vg = vol.profile.Add<UnityEngine.Rendering.Universal.Vignette>(); vg.intensity.Override(0.22f); vg.smoothness.Override(0.5f); sb.Append("grade=1 ");
+                }
+            }
+            if (cl.Has("ssao") && cl.GetInt("ssao", 0) == 1)
+            {
+                var asset = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline; var fld = asset.GetType().GetField("m_RendererDataList", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+                if (fld != null) foreach (var rd in (UnityEngine.Rendering.Universal.ScriptableRendererData[])fld.GetValue(asset)) foreach (var f in rd.rendererFeatures) if (f != null && f.GetType().Name.Contains("ScreenSpaceAmbientOcclusion")) { f.SetActive(true); sb.Append("ssao=1 "); }
+            }
             if (cl.Has("shadowlights") || cl.Has("lightsoff"))
                 foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 {
