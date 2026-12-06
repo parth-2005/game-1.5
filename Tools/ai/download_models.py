@@ -12,5 +12,8 @@ JOBS = {
       "text_encoder_2/config.json", "text_encoder_2/model.fp16.safetensors", "unet/config.json", "unet/diffusion_pytorch_model.fp16.safetensors",
       "vae/config.json", "vae/diffusion_pytorch_model.fp16.safetensors"]),
 }
-for name in (sys.argv[1:] or JOBS):
+# Stable Fast 3D: gated; needs the owner's Hugging Face login + licence acceptance (done 2026-12-06). Weights only (no sf3d.gif).
+JOBS["sf3d"] = dict(repo_id="stabilityai/stable-fast-3d", allow_patterns=["config.yaml", "model.safetensors", "LICENSE.md"],
+                    token=open(os.path.expanduser("~/.cache/huggingface/token")).read().strip() if os.path.exists(os.path.expanduser("~/.cache/huggingface/token")) else None)
+for name in (sys.argv[1:] or ["triposr", "sdxl"]):
     p = snapshot_download(**JOBS[name]); print(name, "->", p, flush=True)

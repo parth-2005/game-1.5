@@ -17,3 +17,6 @@ Process RSS and PSS reported separately from system memory. Dedicated VRAM via `
 
 ## Output
 CSV per-frame + JSON summary + settings snapshot in `benchmarks/` (summaries tracked; raw traces ignored). Baselines tagged `bench/<id>`.
+
+## Owner direction, 2026-12-06 (applies to all new measurements)
+**New benchmark runs use the 60 FPS software cap only** (no uncapped runs, no 24/30 FPS runs). Rationale: the game targets 60 FPS with quality prioritised over throughput, so the question is "does it hold 60 FPS with budget to spare", judged by p99 frame time, 1% low and share of frames within budget, plus separate main/render/GPU thread times. Data already collected (E0/E1.1 runs; E1.2 WS0 and WS1 including uncapped diagnostics) is kept unchanged as part of the record, and its uncapped figures remain flagged as noisy where throttling was detected. `Tools/Benchmarks/ws.py` still contains the older uncapped/24/30 configurations for reproducibility, but new sets are defined at 60 only.

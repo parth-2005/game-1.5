@@ -7,7 +7,7 @@ namespace Game15.Benchmark
 {
     /// <summary>
     /// E1.2 WS1: spawns N buildings in a seeded grid for the asset-pipeline scalability test. CLI: -g15-rep F|M|I|E  -g15-n N  -g15-route vis|street|enter.
-    /// F = fully furnished + active interiors (modular instancing), M = fully furnished (Blender merged shell), I = modular with INACTIVE interiors (only the nearest building's interior activates),
+    /// F = fully furnished + active interiors (modular instancing), M = fully furnished (Blender merged shell), I = modular with INACTIVE interiors (only the nearest building's interior activates), J = merged shell + inactive interiors (proximity activation),
     /// E = exterior-only merged shell (no interior). N=0 spawns nothing (empty-scene baseline with identical lighting/post).
     /// </summary>
     public sealed class StressSpawner : MonoBehaviour
@@ -20,13 +20,13 @@ namespace Game15.Benchmark
         {
             var cl = new CommandLine(Environment.GetCommandLineArgs()); if (!cl.Has("rep")) return;
             _rep = cl.Get("rep", "F"); int n = cl.GetInt("n", 1);
-            var set = _rep == "M" ? merged : _rep == "E" ? exteriorOnly : modular; int cols = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(n))), rows = Mathf.Max(1, Mathf.CeilToInt(n / (float)cols));
+            var set = (_rep == "M" || _rep == "J") ? merged : _rep == "E" ? exteriorOnly : modular; int cols = Mathf.Max(1, Mathf.CeilToInt(Mathf.Sqrt(n))), rows = Mathf.Max(1, Mathf.CeilToInt(n / (float)cols));
             Transform firstDoor = null;
             for (int i = 0; i < n; i++)
             {
                 var go = Instantiate(set[i % set.Length], new Vector3((i % cols) * PitchX, 0, (i / cols) * PitchZ), Quaternion.identity, transform); go.name = $"B{i}";
                 var interior = go.transform.Find("Interior"); _interiors.Add(interior); _centers.Add(go.transform.position + new Vector3(4, 1.5f, 5));
-                if (_rep == "I" && interior != null) interior.gameObject.SetActive(false);
+                if ((_rep == "I" || _rep == "J") && interior != null) interior.gameObject.SetActive(false);
                 if (i == 0) firstDoor = go.transform.Find("FrontDoor");
             }
             float W = (cols - 1) * PitchX + 8, D = (rows - 1) * PitchZ + 10; var center = new Vector3(W / 2, 3, D / 2);
@@ -48,7 +48,7 @@ namespace Game15.Benchmark
 
         void Update()
         {
-            if (_rep != "I" || Camera.main == null || Time.unscaledTime < _next) return;
+            if ((_rep != "I" && _rep != "J") || Camera.main == null || Time.unscaledTime < _next) return;
             _next = Time.unscaledTime + 0.25f; var p = Camera.main.transform.position; int best = -1; float bd = 14f * 14f;   // activation radius 14 m
             for (int i = 0; i < _centers.Count; i++) { float d = (new Vector3(_centers[i].x, p.y, _centers[i].z) - p).sqrMagnitude; if (d < bd) { bd = d; best = i; } }
             if (best == _active) return;

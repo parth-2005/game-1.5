@@ -16,6 +16,12 @@ def configs(which):
         return out
     out = []
     ns = [1, 10, 25, 50, 100]
+    if which == "ws1j":   # merged shell + inactive interiors (proximity activation): the candidate open-world representation
+        for n in (10, 50, 100):
+            for route in ("vis", "street", "enter"):
+                out.append((f"J{n}_{route}_cap60", dict(rep="J", n=n, route=route, extra=[], mode=(60,0))))   # owner direction: 60 FPS only
+        return out
+    if which not in ("ws1", "ws0", "ws1rep"): raise SystemExit("unknown set " + which)
     if which == "ws1rep":   # representative 24/30 FPS cap checks
         for rep, n, route in [("F",25,"street"),("I",25,"street"),("E",100,"vis"),("I",100,"vis")]:
             for m in [(24,0),(30,0)]: out.append((f"{rep}{n}_{route}_cap{m[0]}", dict(rep=rep, n=n, route=route, extra=[], mode=m)))
