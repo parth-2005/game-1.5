@@ -1,0 +1,47 @@
+{
+  "fbx": "A-0054_house_shell_s4.fbx",
+  "generator": "ArtSource/Scripts/build_house_blender.py",
+  "id": "A-0054",
+  "lod_tris": [],
+  "meta": {
+    "merged_modules": 126,
+    "tris_before_weld": 7580
+  },
+  "name": "house_shell_s4",
+  "origin": "procedural",
+  "params": {
+    "layout": "house_s4.json"
+  },
+  "problems": [],
+  "seed": 4,
+  "stats": {
+    "bbox_max": [
+      8.15999984741211,
+      10.4375,
+      7.840000152587891
+    ],
+    "bbox_min": [
+      -0.16000007092952728,
+      -0.4375,
+      -0.20000000298023224
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_brick",
+      "g15_concrete",
+      "g15_glass",
+      "g15_plaster",
+      "g15_roof_tile",
+      "g15_trim_white",
+      "g15_wood_dark",
+      "g15_wood_floor",
+      "g15_wood_light"
+    ],
+    "size": [
+      8.319999694824219,
+      10.875,
+      8.039999961853027
+    ],
+    "tris": 6583
+  }
+}

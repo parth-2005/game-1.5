@@ -24,7 +24,7 @@ namespace Game15.Editor
                 if (!File.Exists(SceneGenerator.BaselinePath)) SceneGenerator.GenerateBaseline();
                 // Every generated scene that exists goes in the player (order: E1 modular, E1 Blender route, baseline); first = default scene.
                 var list = new System.Collections.Generic.List<string>();
-                foreach (var sp in new[] { "Assets/Game15/Scenes/E1_House.unity", "Assets/Game15/Scenes/E1_House_Blender.unity", SceneGenerator.BaselinePath }) if (File.Exists(sp)) list.Add(sp);
+                foreach (var sp in new[] { "Assets/Game15/Scenes/E1_House.unity", "Assets/Game15/Scenes/E1_House_Blender.unity", "Assets/Game15/Scenes/Stress.unity", SceneGenerator.BaselinePath }) if (File.Exists(sp)) list.Add(sp);
                 EditorBuildSettings.scenes = list.ConvertAll(sp => new EditorBuildSettingsScene(sp, true)).ToArray();
                 Directory.CreateDirectory("Assets/Resources");
                 File.WriteAllText("Assets/Resources/buildinfo.txt", GitCommit() + (dev ? "-dev" : ""));

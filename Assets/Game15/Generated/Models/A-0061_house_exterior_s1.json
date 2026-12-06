@@ -1,0 +1,44 @@
+{
+  "fbx": "A-0061_house_exterior_s1.fbx",
+  "generator": "ArtSource/Scripts/build_house_blender.py",
+  "id": "A-0061",
+  "lod_tris": [],
+  "meta": {
+    "merged_modules": 66,
+    "tris_before_weld": 5012
+  },
+  "name": "house_exterior_s1",
+  "origin": "procedural",
+  "params": {
+    "layout": "house_s1.json"
+  },
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      8.15999984741211,
+      10.4375,
+      8.579999923706055
+    ],
+    "bbox_min": [
+      -0.16000007092952728,
+      -0.4375,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_brick",
+      "g15_concrete",
+      "g15_glass",
+      "g15_plaster",
+      "g15_roof_tile",
+      "g15_trim_white"
+    ],
+    "size": [
+      8.319999694824219,
+      10.875,
+      8.579999923706055
+    ],
+    "tris": 4495
+  }
+}

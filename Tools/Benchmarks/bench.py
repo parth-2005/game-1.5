@@ -38,12 +38,29 @@ def sample_smi(stop, rows):
         except Exception: pass
         stop.wait(1.0)
 
+def cpu_temp():
+    t = []
+    for z in pathlib.Path("/sys/class/thermal").glob("thermal_zone*/temp"):
+        try: t.append(int(z.read_text()) / 1000.0)
+        except Exception: pass
+    return max(t) if t else None
+
+def wait_cool(limit_c=58.0, max_s=240):
+    """Cooldown between invalid/hot trials: wait until the GPU is <= limit_c (or timeout). Returns seconds waited."""
+    t0 = time.time()
+    while time.time() - t0 < max_s:
+        try:
+            if float(smi_once()[6]) <= limit_c: break
+        except Exception: break
+        time.sleep(5)
+    return time.time() - t0
+
 def run_trial(a, fps, vsync, trial, outdir):
     exe = str((ROOT / a.build).resolve())
     shot = str(outdir / f"trial{trial}" / "final.png")
     cmd = [exe, "-g15-bench", *(["-g15-scene", a.scene] if a.scene else []), "-g15-scenario", a.scenario, "-g15-seed", str(a.seed), "-g15-trial", str(trial),
            "-g15-warmup", str(a.warmup), "-g15-duration", str(a.duration), "-g15-fps", str(fps if vsync == 0 else 0), "-g15-vsync", str(vsync), "-g15-budget", str(fps),
-           "-g15-out", str(outdir), "-g15-screenshot", shot, "-logFile", str(outdir / f"trial{trial}.player.log")]
+           *getattr(a, "extra", []), "-g15-out", str(outdir), "-g15-screenshot", shot, "-logFile", str(outdir / f"trial{trial}.player.log")]
     idle = smi_once(); idle_used = float(idle[1])
     rows, stop = [], threading.Event()
     th = threading.Thread(target=sample_smi, args=(stop, rows)); th.start()
@@ -63,6 +80,7 @@ def run_trial(a, fps, vsync, trial, outdir):
     summ["gpu_power_w_mean"] = statistics.mean(float(r[7]) for r in rows if r[7] not in ("[N/A]", "")) if rows else "unavailable"
     summ["throttle_reason_codes_seen"] = throttle
     bad = 0x4 | 0x8 | 0x20 | 0x40 | 0x80  # SW power cap, HW slowdown, SW thermal, HW thermal, HW power brake
+    summ["cpu_temp_c_max_at_end"] = cpu_temp()
     summ["throttle_concerning"] = any(int(c, 16) & bad for c in throttle if c.startswith("0x"))
     series = (outdir / f"trial{trial}" / "series.csv").read_text().strip().splitlines()[1:]
     rss = [float(l.split(",")[1]) for l in series]
@@ -70,6 +88,16 @@ def run_trial(a, fps, vsync, trial, outdir):
     summ["wall_s"] = time.time() - t0
     (outdir / f"trial{trial}" / "summary.json").write_text(json.dumps(summ, indent=2))
     return summ
+
+def run_valid(a, fps, vsync, trial, outdir, retries=2):
+    """Run a trial; if throttling (power/thermal) was flagged, cool down and repeat up to `retries` times. The final summary records retries and whether it stayed throttled."""
+    waited = 0; r = None
+    for attempt in range(retries + 1):
+        r = run_trial(a, fps, vsync, trial, outdir)
+        if not r.get("throttle_concerning") or attempt == retries: break
+        waited += wait_cool()
+    r["retries"] = attempt; r["cooldown_waited_s"] = round(waited, 1); r["invalid_after_retries"] = bool(r.get("throttle_concerning"))
+    (outdir / f"trial{trial}" / "summary.json").write_text(json.dumps(r, indent=2)); return r
 
 def main():
     ap = argparse.ArgumentParser()

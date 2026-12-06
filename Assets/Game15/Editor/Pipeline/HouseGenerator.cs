@@ -91,11 +91,80 @@ namespace Game15.Editor
 
         public static void GenerateCli() { try { Generate(); EditorApplication.Exit(0); } catch (Exception e) { Debug.LogError("[G15:house] " + e); EditorApplication.Exit(1); } }
 
+        public enum StressMode { Modular, Merged, ExteriorOnly }
+        public const string StressScenePath = "Assets/Game15/Scenes/Stress.unity";
+
+        /// <summary>Grouped house for the scalability test: Shell (always active), Interior (furniture, interior doors, lights; can be disabled), FrontDoor marker.</summary>
+        public static GameObject BuildGrouped(Layout lay, string name, StressMode mode, string shellId)
+        {
+            var root = new GameObject(name); var shell = new GameObject("Shell"); var interior = new GameObject("Interior"); shell.transform.SetParent(root.transform, false); interior.transform.SetParent(root.transform, false);
+            var cache = new Dictionary<string, GameObject>(); float fx = 3f;
+            if (mode != StressMode.Modular) { var sh = (GameObject)PrefabUtility.InstantiatePrefab(LoadPrefab(shellId), shell.transform); sh.transform.localPosition = Vector3.zero; }
+            foreach (var p in lay.placements)
+            {
+                bool arch = ArchAssets.Contains(p.asset); bool perimeterDoor = p.door && (Mathf.Abs(p.pos[2]) < 0.01f || Mathf.Abs(p.pos[2] - 10f) < 0.01f || Mathf.Abs(p.pos[0]) < 0.01f || Mathf.Abs(p.pos[0] - 8f) < 0.01f);
+                if (p.door && p.yaw == 0 && Mathf.Abs(p.pos[2]) < 0.01f && p.pos[1] < 0.1f) fx = p.pos[0] + 0.5f;
+                if (mode == StressMode.ExteriorOnly) continue;                       // exterior shell only: no doors, furniture or lights
+                if (mode == StressMode.Merged && arch) continue;                     // architecture is inside the merged shell
+                Transform parent = (arch || perimeterDoor) ? shell.transform : interior.transform;
+                if (!cache.TryGetValue(p.asset, out var pf)) cache[p.asset] = pf = LoadPrefab(p.asset);
+                var pos = new Vector3(p.pos[0], p.pos[1], p.pos[2]); var rot = Quaternion.Euler(0, p.yaw, 0);
+                if (p.door)
+                {
+                    var hinge = new GameObject("DoorHinge"); hinge.transform.SetParent(parent, false); hinge.transform.SetPositionAndRotation(pos, rot);
+                    var leaf = (GameObject)PrefabUtility.InstantiatePrefab(pf, hinge.transform); leaf.transform.localPosition = Vector3.zero; leaf.transform.localRotation = Quaternion.identity;
+                    var d = hinge.AddComponent<Door>(); d.leaf = leaf.transform; d.openAngle = p.open_angle; d.leafCollider = leaf.GetComponent<Collider>(); continue;
+                }
+                var go = (GameObject)PrefabUtility.InstantiatePrefab(pf, parent); go.transform.SetPositionAndRotation(pos, rot);
+                if (p.roof_rise > 0) go.transform.localScale = new Vector3(1, p.roof_rise / 2.4f, p.roof_span > 0 ? p.roof_span / 8f : 1f);
+            }
+            if (mode != StressMode.ExteriorOnly)
+                foreach (var l in lay.lights)
+                {
+                    var g = new GameObject("RoomLight"); g.transform.SetParent(interior.transform, false); g.transform.position = new Vector3(l.pos[0], l.pos[1], l.pos[2]);
+                    var li = g.AddComponent<Light>(); li.type = LightType.Point; li.range = l.range; li.intensity = l.intensity; li.color = new Color(l.color[0], l.color[1], l.color[2]); li.shadows = LightShadows.Soft; li.shadowResolution = UnityEngine.Rendering.LightShadowResolution.Medium;
+                }
+            var m = new GameObject("FrontDoor"); m.transform.SetParent(root.transform, false); m.transform.position = new Vector3(fx, 0, 0);
+            root.AddComponent<AssetId>().id = "H-S" + name; return root;
+        }
+
+        /// <summary>Builds the 4-variant stress prefab sets (modular / merged / exterior-only) and the Stress scene.</summary>
+        public static void GenerateStressCli()
+        {
+            try
+            {
+                Directory.CreateDirectory(G15Paths.Prefabs + "/Stress"); var mod = new GameObject[4]; var mer = new GameObject[4]; var ext = new GameObject[4];
+                for (int i = 0; i < 4; i++)
+                {
+                    int seed = i + 1; var lay = JsonUtility.FromJson<Layout>(File.ReadAllText($"ArtSource/layouts/variants/house_s{seed}.json"));
+                    mod[i] = Save(BuildGrouped(lay, $"HouseM_s{seed}", StressMode.Modular, null)); mer[i] = Save(BuildGrouped(lay, $"HouseB_s{seed}", StressMode.Merged, $"A-005{seed}")); ext[i] = Save(BuildGrouped(lay, $"HouseE_s{seed}", StressMode.ExteriorOnly, $"A-006{seed}"));
+                }
+                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                var cam = new GameObject("Main Camera") { tag = "MainCamera" }; var c = cam.AddComponent<Camera>(); c.fieldOfView = 60; c.farClipPlane = 600; cam.AddComponent<AudioListener>(); cam.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = true; cam.transform.position = new Vector3(0, 20, -40);
+                var sun = new GameObject("Sun"); var l = sun.AddComponent<Light>(); l.type = LightType.Directional; l.shadows = LightShadows.Soft; l.intensity = 2.0f; l.color = new Color(1f, 0.96f, 0.9f); sun.transform.rotation = Quaternion.Euler(48, -35, 0); RenderSettings.sun = l;
+                var ground = GameObject.CreatePrimitive(PrimitiveType.Plane); ground.name = "Ground"; ground.transform.position = new Vector3(60, -0.02f, 80); ground.transform.localScale = new Vector3(40, 1, 40); ground.isStatic = true;
+                ground.GetComponent<MeshRenderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(G15Paths.Materials + "/g15_concrete.mat");
+                var boot = new GameObject("Bootstrap"); var runner = boot.AddComponent<BenchmarkRunner>(); boot.AddComponent<DebugPanel>().visible = false;
+                var sp = boot.AddComponent<StressSpawner>(); sp.modular = mod; sp.merged = mer; sp.exteriorOnly = ext;
+                var vol = new GameObject("PostFX"); var v = vol.AddComponent<Volume>(); v.isGlobal = true; var prof = ScriptableObject.CreateInstance<VolumeProfile>();
+                prof.Add<Tonemapping>().mode.Override(TonemappingMode.ACES); var bl = prof.Add<Bloom>(); bl.intensity.Override(0.15f); bl.threshold.Override(1.1f);
+                string vp = G15Paths.Generated + "/Settings/Stress_Volume.asset"; if (AssetDatabase.LoadAssetAtPath<VolumeProfile>(vp) != null) AssetDatabase.DeleteAsset(vp); AssetDatabase.CreateAsset(prof, vp); v.sharedProfile = prof;
+                EditorSceneManager.SaveScene(scene, StressScenePath); RegisterScenes(); Debug.Log("[G15:stress] generated " + StressScenePath);
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e) { Debug.LogError("[G15:stress] " + e); EditorApplication.Exit(1); }
+        }
+
+        static GameObject Save(GameObject go)
+        {
+            string path = G15Paths.Prefabs + "/Stress/" + go.name + ".prefab"; var pf = PrefabUtility.SaveAsPrefabAsset(go, path); UnityEngine.Object.DestroyImmediate(go); return pf;
+        }
+
         /// <summary>Build list = every existing generated scene (E1 modular, E1 Blender route, baseline), in that order.</summary>
         static void RegisterScenes()
         {
             var l = new List<EditorBuildSettingsScene>();
-            foreach (var sp in new[] { ScenePath, ScenePathB, SceneGenerator.BaselinePath }) if (File.Exists(sp)) l.Add(new EditorBuildSettingsScene(sp, true));
+            foreach (var sp in new[] { ScenePath, ScenePathB, StressScenePath, SceneGenerator.BaselinePath }) if (File.Exists(sp)) l.Add(new EditorBuildSettingsScene(sp, true));
             EditorBuildSettings.scenes = l.ToArray();
         }
 

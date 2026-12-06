@@ -30,11 +30,17 @@ namespace Game15.Benchmark
         public Vector3[] route = Array.Empty<Vector3>();
         /// <summary>Used instead of <see cref="route"/> when the scenario name contains "interior"; the camera looks ahead along the route.</summary>
         public Vector3[] routeInterior = Array.Empty<Vector3>();
+        /// <summary>Named routes (selected with -g15-route). Traversed at <see cref="namedSpeed"/> m/s so route length does not change camera speed; if a look-at point is registered the camera looks at it, otherwise ahead along the route.</summary>
+        public System.Collections.Generic.Dictionary<string, Vector3[]> namedRoutes = new System.Collections.Generic.Dictionary<string, Vector3[]>();
+        public System.Collections.Generic.Dictionary<string, float> namedSpeed = new System.Collections.Generic.Dictionary<string, float>();
+        public System.Collections.Generic.Dictionary<string, Vector3> namedLookAt = new System.Collections.Generic.Dictionary<string, Vector3>();
         public Vector3 routeLookAt = new Vector3(0, 1.5f, 0);
 
         readonly List<float> _frameMs = new List<float>(1 << 16);
         readonly List<float> _cpuMs = new List<float>(1 << 16);
         readonly List<float> _gpuMs = new List<float>(1 << 16);
+        readonly List<float> _mainMs = new List<float>(1 << 16), _renderMs = new List<float>(1 << 16);
+        ProfilerRecorder _batches, _shadowCasters;
         readonly StringBuilder _series = new StringBuilder();
         ProfilerRecorder _draw, _setPass, _tris, _gcFrame;
         readonly FrameTiming[] _ft = new FrameTiming[1];
@@ -66,6 +72,30 @@ namespace Game15.Benchmark
             if (urp != null) urp.renderScale = c.renderScale;
         }
 
+        string _toggles = "";
+        /// <summary>A/B diagnostics for WS0 (applied once after scene setup): -g15-msaa N, -g15-cascades N, -g15-srpb 0|1, -g15-shadowdist M, -g15-mainshadow 0|1, -g15-shadowlights 0|1, -g15-lightsoff 1.</summary>
+        void ApplyToggles()
+        {
+            var cl = new CommandLine(Environment.GetCommandLineArgs()); var urp = GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset; var sb = new StringBuilder();
+            if (urp != null)
+            {
+                if (cl.Has("msaa")) { urp.msaaSampleCount = cl.GetInt("msaa", 4); sb.Append($"msaa={urp.msaaSampleCount} "); }
+                if (cl.Has("cascades")) { urp.shadowCascadeCount = cl.GetInt("cascades", 4); sb.Append($"cascades={urp.shadowCascadeCount} "); }
+                if (cl.Has("srpb")) { urp.useSRPBatcher = cl.GetInt("srpb", 1) == 1; sb.Append($"srpb={urp.useSRPBatcher} "); }
+                if (cl.Has("shadowdist")) { urp.shadowDistance = cl.GetFloat("shadowdist", 60f); sb.Append($"shadowdist={urp.shadowDistance} "); }
+                
+            }
+            if (cl.Has("mainshadow") && cl.GetInt("mainshadow", 1) == 0) { foreach (var dl in FindObjectsByType<Light>(FindObjectsSortMode.None)) if (dl.type == LightType.Directional) dl.shadows = LightShadows.None; sb.Append("mainshadow=0 "); }
+            if (cl.Has("shadowlights") || cl.Has("lightsoff"))
+                foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                {
+                    if (l.type != LightType.Point) continue;
+                    if (cl.GetInt("lightsoff", 0) == 1) l.enabled = false; else l.shadows = cl.GetInt("shadowlights", 1) == 1 ? LightShadows.Soft : LightShadows.None;
+                }
+            if (cl.Has("shadowlights")) sb.Append($"shadowlights={cl.Get("shadowlights")} "); if (cl.Has("lightsoff")) sb.Append("lightsoff ");
+            _toggles = sb.ToString().Trim(); if (_toggles.Length > 0) G15Log.Info("bench", "toggles: " + _toggles);
+        }
+
         IEnumerator Run()
         {
             Running = true;
@@ -76,7 +106,10 @@ namespace Game15.Benchmark
             _setPass = ProfilerRecorder.StartNew(ProfilerCategory.Render, "SetPass Calls Count");
             _tris = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
             _gcFrame = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "GC Allocated In Frame");
+            _batches = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Batches Count"); _shadowCasters = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Shadow Casters Count");
 
+            yield return null;   // let scene spawners (Start) run before toggles are applied
+            ApplyToggles();
             Status = "warmup";
             float t0 = Time.realtimeSinceStartup;
             while (Time.realtimeSinceStartup - t0 < c.warmupSec) { DriveRoute(Time.realtimeSinceStartup - t0); yield return null; }
@@ -84,7 +117,7 @@ namespace Game15.Benchmark
             Status = "recording";
             _series.AppendLine("t_s,rss_mb,managed_mb,unity_alloc_mb,gc_collections");
             float start = Time.realtimeSinceStartup, nextSample = 0f;
-            double drawSum = 0, setPassSum = 0, trisSum = 0, gcSum = 0; long counterFrames = 0;
+            double drawSum = 0, setPassSum = 0, trisSum = 0, gcSum = 0, batchSum = 0, shadowSum = 0; long counterFrames = 0;
             bool counterValid = _draw.Valid && _tris.Valid;
             bool gpuSeen = false;
             while (true)
@@ -100,12 +133,15 @@ namespace Game15.Benchmark
                     double cpu = _ft[0].cpuFrameTime, gpu = _ft[0].gpuFrameTime;
                     _cpuMs.Add(cpu > 0 && cpu < 1000 ? (float)cpu : float.NaN);
                     _gpuMs.Add(gpu > 0 && gpu < 1000 ? (float)gpu : float.NaN);
+                    double cm = _ft[0].cpuMainThreadFrameTime, cr = _ft[0].cpuRenderThreadFrameTime;
+                    _mainMs.Add(cm > 0 && cm < 1000 ? (float)cm : float.NaN); _renderMs.Add(cr > 0 && cr < 1000 ? (float)cr : float.NaN);
                     if (gpu > 0 && gpu < 1000) gpuSeen = true;
                 }
                 if (counterValid)
                 {
                     drawSum += _draw.LastValue; setPassSum += _setPass.Valid ? _setPass.LastValue : 0; trisSum += _tris.LastValue;
                     gcSum += _gcFrame.Valid ? _gcFrame.LastValue : 0; counterFrames++;
+                    batchSum += _batches.Valid ? _batches.LastValue : 0; shadowSum += _shadowCasters.Valid ? _shadowCasters.LastValue : 0;
                 }
                 if (t >= nextSample)
                 {
@@ -128,9 +164,9 @@ namespace Game15.Benchmark
                 yield return null; yield return null;
             }
             int code = 0;
-            try { WriteResults(counterFrames, drawSum, setPassSum, trisSum, gcSum, gpuSeen); }
+            try { WriteResults(counterFrames, drawSum, setPassSum, trisSum, gcSum, gpuSeen, batchSum, shadowSum); }
             catch (Exception e) { G15Log.Error("bench", e.ToString()); code = 2; }
-            _draw.Dispose(); _setPass.Dispose(); _tris.Dispose(); _gcFrame.Dispose();
+            _batches.Dispose(); _shadowCasters.Dispose(); _draw.Dispose(); _setPass.Dispose(); _tris.Dispose(); _gcFrame.Dispose();
             Running = false; Status = "done";
             G15Log.Info("bench", $"done exit={code}");
             if (new CommandLine(Environment.GetCommandLineArgs()).Has("bench")) Application.Quit(code);
@@ -146,6 +182,14 @@ namespace Game15.Benchmark
         {
             var tr = cameraRig != null ? cameraRig : (Camera.main != null ? Camera.main.transform : null);
             if (tr == null) return;
+            if (!string.IsNullOrEmpty(Config.route) && namedRoutes.TryGetValue(Config.route, out var np) && np.Length >= 2)
+            {
+                float speed = namedSpeed.TryGetValue(Config.route, out var sp) ? sp : 6f; float total = 0; for (int i = 0; i < np.Length; i++) total += Vector3.Distance(np[i], np[(i + 1) % np.Length]);
+                Vector3 At(float dist) { dist = Mathf.Repeat(dist, total); for (int i = 0; i < np.Length; i++) { var a0 = np[i]; var b0 = np[(i + 1) % np.Length]; float l = Vector3.Distance(a0, b0); if (dist <= l) return Vector3.Lerp(a0, b0, l > 0 ? dist / l : 0); dist -= l; } return np[0]; }
+                float d0 = t * speed; tr.position = At(d0);
+                if (namedLookAt.TryGetValue(Config.route, out var la)) tr.LookAt(la); else tr.LookAt(At(d0 + speed) + new Vector3(0, -0.15f, 0));
+                return;
+            }
             var pts = (Config.scenario != null && Config.scenario.Contains("interior") && routeInterior.Length >= 2) ? routeInterior : route;
             float loop = Mathf.Max(1f, Config.durationSec);
             if (pts != null && pts.Length >= 2)
@@ -180,11 +224,11 @@ namespace Game15.Benchmark
             public int gpuVramMbReported, systemRamMb, targetFps, vSyncCount, budgetFps, width, height; public double budgetMs, pctFramesWithinBudget; public string qualityName; public float renderScale;
             public string buildCommit; public bool developmentBuild;
             public FrameStatsResult frame;
-            public string cpuTimeMs, gpuTimeMs, drawCalls, setPassCalls, triangles, gcAllocPerFrameBytes;
+            public string cpuMainThreadMs, cpuRenderThreadMs, batches, shadowCasters, route, toggles; public string cpuTimeMs, gpuTimeMs, drawCalls, setPassCalls, triangles, gcAllocPerFrameBytes;
             public string notes;
         }
 
-        void WriteResults(long counterFrames, double draw, double setPass, double tris, double gc, bool gpuSeen)
+        void WriteResults(long counterFrames, double draw, double setPass, double tris, double gc, bool gpuSeen, double batches, double shadowCasters)
         {
             var c = Config;
             string dir = Path.GetFullPath(Path.Combine(c.outDir, "trial" + c.trial));
@@ -211,6 +255,7 @@ namespace Game15.Benchmark
                 qualityName = QualitySettings.names[QualitySettings.GetQualityLevel()], renderScale = c.renderScale,
                 developmentBuild = Debug.isDebugBuild, buildCommit = Resources.Load<TextAsset>("buildinfo")?.text.Trim() ?? "unknown",
                 frame = FrameStats.Compute(fm), budgetFps = c.budgetFps,
+                cpuMainThreadMs = Avg(_mainMs, _mainMs.Count > 0), cpuRenderThreadMs = Avg(_renderMs, _renderMs.Count > 0), batches = CAvg(batches), shadowCasters = CAvg(shadowCasters), route = c.route, toggles = _toggles,
                 cpuTimeMs = Avg(_cpuMs, _cpuMs.Count > 0), gpuTimeMs = Avg(_gpuMs, gpuSeen),
                 drawCalls = CAvg(draw), setPassCalls = CAvg(setPass), triangles = CAvg(tris), gcAllocPerFrameBytes = CAvg(gc),
                 notes = "Counters marked 'unavailable' are not supplied by this build/platform and are not estimated."

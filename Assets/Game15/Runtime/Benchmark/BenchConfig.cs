@@ -21,6 +21,7 @@ namespace Game15.Benchmark
         public int qualityLevel = -1; // -1 = leave as is
         public string outDir = "benchmarks/raw/adhoc";
         public string screenshot = "";
+        public string route = "";
 
         public static BenchConfig FromCommandLine(CommandLine c)
         {
@@ -37,7 +38,7 @@ namespace Game15.Benchmark
             d.renderScale = c.GetFloat("renderscale", d.renderScale);
             d.qualityLevel = c.GetInt("quality", d.qualityLevel);
             d.outDir = c.Get("out", d.outDir);
-            d.screenshot = c.Get("screenshot", d.screenshot);
+            d.screenshot = c.Get("screenshot", d.screenshot); d.route = c.Get("route", d.route);
             return d;
         }
     }
