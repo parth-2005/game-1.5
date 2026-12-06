@@ -13,7 +13,10 @@ def main():
     for name, m in mats.items():
         if name.startswith("_") or "ambientcg" not in m: continue
         src = ROOT / "ArtSource" / "Downloads" / "ambientcg" / m["ambientcg"]
-        shutil.copyfile(src / "Color.jpg", OUT / f"{name}_albedo.jpg")
+        if m.get("desaturate"):   # neutral base so colour-wash variants can tint it without inheriting the source hue
+            im = Image.open(src / "Color.jpg").convert("RGB"); g = np.asarray(im.convert("L"), dtype=np.float32); g = np.clip((g - g.mean()) * 1.1 + 165, 0, 255).astype(np.uint8)
+            Image.fromarray(np.stack([g, g, g], -1)).save(OUT / f"{name}_albedo.jpg", quality=92)
+        else: shutil.copyfile(src / "Color.jpg", OUT / f"{name}_albedo.jpg")
         shutil.copyfile(src / "NormalGL.jpg", OUT / f"{name}_normal.jpg")
         if (src / "AmbientOcclusion.jpg").exists(): shutil.copyfile(src / "AmbientOcclusion.jpg", OUT / f"{name}_ao.jpg")
         rough = np.asarray(Image.open(src / "Roughness.jpg").convert("L"), dtype=np.uint8)
@@ -22,8 +25,8 @@ def main():
         if m.get("metallic", None) == 0.0: metal = np.zeros_like(rough)   # config forces dielectric (e.g. concrete set ships a noisy metalness map)
         rgba = np.stack([metal, np.zeros_like(rough), np.zeros_like(rough), 255 - rough], axis=-1)
         Image.fromarray(rgba, "RGBA").save(OUT / f"{name}_ms.png", optimize=False, compress_level=6); n += 1
-    arr = [{"name": k, "tile_m": v.get("tile_m", 1.0), "tint": v.get("tint", [1, 1, 1]), "special": v.get("special", ""),
-            "hasAo": (OUT / f"{k}_ao.jpg").exists()} for k, v in mats.items() if not k.startswith("_")]
+    arr = [{"name": k, "tile_m": v.get("tile_m", 1.0), "tint": v.get("tint", [1, 1, 1]), "special": v.get("special", ""), "textureOf": v.get("texture_of", ""),
+            "hasAo": (OUT / f"{v.get('texture_of', k)}_ao.jpg").exists()} for k, v in mats.items() if not k.startswith("_")]
     (OUT / "materials.json").write_text(json.dumps({"materials": arr}, indent=2, sort_keys=True))
     print("packed", n, "materials ->", OUT)
 

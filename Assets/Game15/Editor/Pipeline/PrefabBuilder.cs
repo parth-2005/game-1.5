@@ -28,7 +28,7 @@ namespace Game15.Editor
                 var tag = root.AddComponent<AssetId>(); tag.id = s.id; tag.origin = s.origin ?? "procedural";
                 var inst = (GameObject)PrefabUtility.InstantiatePrefab(model, root.transform); inst.name = "Model";
                 AddColliders(root, inst, s);
-                if (s.id != "A-0008" && s.id != "A-0900") GameObjectUtility.SetStaticEditorFlags(root, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic);
+                if (s.id != "A-0008" && s.id != "A-0218" && s.id != "A-0900") GameObjectUtility.SetStaticEditorFlags(root, StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ContributeGI | StaticEditorFlags.ReflectionProbeStatic);
                 PrefabUtility.SaveAsPrefabAsset(root, PrefabPath(s)); UnityEngine.Object.DestroyImmediate(root); n++;
             }
             AssetDatabase.SaveAssets();
@@ -40,9 +40,9 @@ namespace Game15.Editor
             int num = int.Parse(s.id.Substring(2));
             var rends = inst.GetComponentsInChildren<MeshRenderer>();
             if (s.id == "A-0900") return;
-            if (num < 100 && s.id != "A-0008" && s.id != "A-0011")   // static architecture: exact mesh colliders (LOD0 only)
+            if ((num < 100 || num >= 1000) && s.id != "A-0008" && s.id != "A-0011")   // static architecture: exact mesh colliders (LOD0 only)
             {
-                foreach (var r in rends) { if (r.name.Contains("_LOD") && !r.name.EndsWith("_LOD0")) continue; var mc = r.gameObject.AddComponent<MeshCollider>(); mc.sharedMesh = r.GetComponent<MeshFilter>().sharedMesh; }
+                foreach (var r in rends) { if (r.name.Contains("_LOD") && !r.name.EndsWith("_LOD0")) continue; if (r.name.EndsWith("_decals")) continue; var mc = r.gameObject.AddComponent<MeshCollider>(); mc.sharedMesh = r.GetComponent<MeshFilter>().sharedMesh; }
             }
             else
             {

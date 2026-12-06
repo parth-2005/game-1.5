@@ -15,7 +15,7 @@ def rng(seed, key):
 class Mesh:
     """bmesh builder with named material slots and metre-scaled UVs (1 UV unit = 1 m)."""
     def __init__(self, name):
-        self.name = name; self.bm = bmesh.new(); self.mats = []
+        self.name = name; self.bm = bmesh.new(); self.mats = []; self.keep_uv = set(); self.quad_uv = {}
 
     def mat_index(self, mat):
         if mat not in self.mats: self.mats.append(mat)
@@ -38,6 +38,20 @@ class Mesh:
         for idx, m in (((0,3,2,1), bi), ((0,1,5,4), mi), ((3,4,5,2), mi), ((0,4,3), mi), ((1,2,5), mi)):
             f = bm.faces.new([a[i] for i in idx]); f.material_index = m
 
+    def obox(self, cx, cy, cz, sx, sy, sz, mat, rx=0.0, rz=0.0):
+        """Oriented box: centre, full sizes, rotation about X (rx deg) then Z (rz deg). Proper rotation keeps outward winding."""
+        from mathutils import Matrix
+        bm = self.bm; mi = self.mat_index(mat); R = Matrix.Rotation(math.radians(rz), 3, 'Z') @ Matrix.Rotation(math.radians(rx), 3, 'X')
+        v = [bm.verts.new(R @ Vector((x * sx / 2, y * sy / 2, z * sz / 2)) + Vector((cx, cy, cz))) for (x, y, z) in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))]
+        for idx in ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
+            f = bm.faces.new([v[i] for i in idx]); f.material_index = mi
+
+    def quad_xz(self, x0, z0, x1, z1, y, mat):
+        """Vertical quad facing -Y (outward) with explicit 0..1 UVs (kept by finish()). Used for decals such as grime streaks."""
+        bm = self.bm; mi = self.mat_index(mat); self.keep_uv.add(mi)
+        v = [bm.verts.new(p) for p in ((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1))]
+        f = bm.faces.new(v); f.material_index = mi; self.quad_uv[f.index] = [(0, 0), (1, 0), (1, 1), (0, 1)] if False else None
+
     def cylinder(self, cx, cy, z0, z1, r, mat, seg=16):
         bm = self.bm; mi = self.mat_index(mat)
         lo = [bm.verts.new((cx + r*math.cos(2*math.pi*i/seg), cy + r*math.sin(2*math.pi*i/seg), z0)) for i in range(seg)]
@@ -54,6 +68,11 @@ class Mesh:
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         uvl = bm.loops.layers.uv.verify()
         for f in bm.faces:
+            if f.material_index in self.keep_uv:
+                xs = sorted({round(l.vert.co.x, 5) for l in f.loops}); zs = sorted({round(l.vert.co.z, 5) for l in f.loops}); ys_ = sorted({round(l.vert.co.y, 5) for l in f.loops}); ax_h = xs if len(xs) > 1 else ys_
+                for l in f.loops:
+                    h = ax_h; u = 0.0 if abs(((l.vert.co.x if len(xs) > 1 else l.vert.co.y) - h[0])) < 1e-4 else 1.0; vv = 0.0 if abs(l.vert.co.z - zs[0]) < 1e-4 else 1.0; l[uvl].uv = (u, vv)
+                continue
             n = f.normal; ax = max(range(3), key=lambda i: abs(n[i]))
             for l in f.loops:
                 p = l.vert.co

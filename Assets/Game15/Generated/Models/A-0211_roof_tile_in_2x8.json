@@ -1,0 +1,36 @@
+{
+  "fbx": "A-0211_roof_tile_in_2x8.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0211",
+  "lod_tris": [],
+  "meta": {},
+  "name": "roof_tile_in_2x8",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.0,
+      8.399999618530273,
+      2.200000047683716
+    ],
+    "bbox_min": [
+      0.0,
+      -0.41999998688697815,
+      -0.07999999821186066
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_rcc",
+      "g15_plaster",
+      "g15_roof_tile"
+    ],
+    "size": [
+      2.0,
+      8.819999694824219,
+      2.2799999713897705
+    ],
+    "tris": 20
+  }
+}

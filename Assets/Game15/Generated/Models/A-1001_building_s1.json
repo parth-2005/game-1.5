@@ -1,0 +1,56 @@
+{
+  "fbx": "A-1001_building_s1.fbx",
+  "generator": "ArtSource/Scripts/build_building_blender.py",
+  "id": "A-1001",
+  "lod_tris": [],
+  "meta": {
+    "merged_modules": 75,
+    "tris_before_weld": 8112
+  },
+  "name": "building_s1",
+  "origin": "procedural",
+  "params": {
+    "kind": "bungalow",
+    "layout": "building_s1.json",
+    "palette": {
+      "accent": "g15_in_plaster_rose",
+      "plaster": "g15_in_plaster_ochre",
+      "steel": "g15_in_steel_painted"
+    }
+  },
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      10.649999618530273,
+      12.800000190734863,
+      5.119999885559082
+    ],
+    "bbox_min": [
+      -0.6500000357627869,
+      -2.049999952316284,
+      -0.20000000298023224
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_glass",
+      "g15_in_cement_weathered",
+      "g15_in_granite",
+      "g15_in_plaster_ochre",
+      "g15_in_plaster_white",
+      "g15_in_rcc",
+      "g15_in_steel_painted",
+      "g15_in_teak",
+      "g15_in_tile_floor",
+      "g15_plaster",
+      "g15_roof_tile",
+      "g15_trim_white"
+    ],
+    "size": [
+      11.299999237060547,
+      14.850000381469727,
+      5.319999694824219
+    ],
+    "tris": 7356
+  }
+}

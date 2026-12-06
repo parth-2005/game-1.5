@@ -1,0 +1,37 @@
+{
+  "fbx": "A-0215_porch_in_2m.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0215",
+  "lod_tris": [],
+  "meta": {},
+  "name": "porch_in_2m",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.049999952316284,
+      -0.10000000149011612,
+      3.119999885559082
+    ],
+    "bbox_min": [
+      -0.05000000074505806,
+      -2.049999952316284,
+      -0.15000000596046448
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_cement_weathered",
+      "g15_in_granite",
+      "g15_in_plaster_white",
+      "g15_in_rcc"
+    ],
+    "size": [
+      2.0999999046325684,
+      1.9499999284744263,
+      3.2699999809265137
+    ],
+    "tris": 164
+  }
+}

@@ -1,14 +1,228 @@
 {
   "_doc": "g15 material name -> source set. tile_m = real-world metres covered by one texture repeat (UVs are in metres). Sources: ambientCG (CC0 1.0).",
-  "g15_plaster":    {"ambientcg": "PaintedPlaster017", "tile_m": 2.0, "metallic": 0.0, "tint": [1.0, 0.95, 0.86]},
-  "g15_trim_white": {"ambientcg": "Plaster002",        "tile_m": 1.0, "metallic": 0.0},
-  "g15_brick":      {"ambientcg": "Bricks105",         "tile_m": 1.0, "metallic": 0.0},
-  "g15_roof_tile":  {"ambientcg": "RoofingTiles012A",  "tile_m": 1.0, "metallic": 0.0},
-  "g15_wood_floor": {"ambientcg": "WoodFloor051",      "tile_m": 1.0, "metallic": 0.0},
-  "g15_wood_dark":  {"ambientcg": "Wood098",           "tile_m": 1.0, "metallic": 0.0},
-  "g15_wood_light": {"ambientcg": "Wood096",           "tile_m": 1.0, "metallic": 0.0},
-  "g15_fabric":     {"ambientcg": "Fabric084",         "tile_m": 0.5, "metallic": 0.0},
-  "g15_metal":      {"ambientcg": "Metal049A",         "tile_m": 0.5, "metallic": 1.0},
-  "g15_concrete":   {"ambientcg": "Concrete048",       "tile_m": 1.0, "metallic": 0.0},
-  "g15_glass":      {"special": "glass"}
+  "g15_plaster": {
+    "ambientcg": "PaintedPlaster017",
+    "tile_m": 2.0,
+    "metallic": 0.0,
+    "tint": [
+      1.0,
+      0.95,
+      0.86
+    ]
+  },
+  "g15_trim_white": {
+    "ambientcg": "Plaster002",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_brick": {
+    "ambientcg": "Bricks105",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_roof_tile": {
+    "ambientcg": "RoofingTiles012A",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_wood_floor": {
+    "ambientcg": "WoodFloor051",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_wood_dark": {
+    "ambientcg": "Wood098",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_wood_light": {
+    "ambientcg": "Wood096",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_fabric": {
+    "ambientcg": "Fabric084",
+    "tile_m": 0.5,
+    "metallic": 0.0
+  },
+  "g15_metal": {
+    "ambientcg": "Metal049A",
+    "tile_m": 0.5,
+    "metallic": 1.0
+  },
+  "g15_concrete": {
+    "ambientcg": "Concrete048",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_glass": {
+    "special": "glass"
+  },
+  "g15_in_plaster_white": {
+    "ambientcg": "Plaster007",
+    "tile_m": 2.0,
+    "metallic": 0.0,
+    "tint": [
+      0.97,
+      0.96,
+      0.92
+    ]
+  },
+  "g15_in_plaster_ochre": {
+    "texture_of": "g15_in_plaster_white",
+    "tile_m": 2.0,
+    "tint": [
+      1.0,
+      0.8,
+      0.48
+    ]
+  },
+  "g15_in_plaster_teal": {
+    "texture_of": "g15_in_plaster_white",
+    "tile_m": 2.0,
+    "tint": [
+      0.55,
+      0.82,
+      0.78
+    ]
+  },
+  "g15_in_plaster_rose": {
+    "texture_of": "g15_in_plaster_white",
+    "tile_m": 2.0,
+    "tint": [
+      0.96,
+      0.7,
+      0.66
+    ]
+  },
+  "g15_in_plaster_cream": {
+    "texture_of": "g15_in_plaster_white",
+    "tile_m": 2.0,
+    "tint": [
+      1.0,
+      0.93,
+      0.74
+    ]
+  },
+  "g15_in_plaster_sky": {
+    "texture_of": "g15_in_plaster_white",
+    "tile_m": 2.0,
+    "tint": [
+      0.66,
+      0.78,
+      0.92
+    ]
+  },
+  "g15_in_rcc": {
+    "ambientcg": "Concrete046",
+    "tile_m": 1.5,
+    "metallic": 0.0,
+    "tint": [
+      0.92,
+      0.92,
+      0.88
+    ]
+  },
+  "g15_in_cement_weathered": {
+    "ambientcg": "Concrete036",
+    "tile_m": 1.5,
+    "metallic": 0.0
+  },
+  "g15_in_tile_floor": {
+    "ambientcg": "Tiles142",
+    "tile_m": 1.2,
+    "metallic": 0.0
+  },
+  "g15_in_tile_white": {
+    "ambientcg": "Tiles133A",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_in_granite": {
+    "ambientcg": "Granite004B",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_in_corrugated": {
+    "ambientcg": "CorrugatedSteel009",
+    "tile_m": 1.0
+  },
+  "g15_in_steel_painted": {
+    "ambientcg": "Metal055A",
+    "tile_m": 0.8,
+    "metallic": 0.0,
+    "tint": [
+      0.35,
+      0.55,
+      0.42
+    ]
+  },
+  "g15_in_steel_blue": {
+    "texture_of": "g15_in_steel_painted",
+    "tile_m": 0.8,
+    "tint": [
+      0.3,
+      0.42,
+      0.62
+    ]
+  },
+  "g15_in_teak": {
+    "ambientcg": "Wood092",
+    "tile_m": 1.0,
+    "metallic": 0.0
+  },
+  "g15_in_fabric_maroon": {
+    "texture_of": "g15_in_fabric_base",
+    "tile_m": 0.5,
+    "tint": [
+      0.9299999999999999,
+      0.33,
+      0.36
+    ]
+  },
+  "g15_in_fabric_green": {
+    "texture_of": "g15_in_fabric_base",
+    "tile_m": 0.5,
+    "tint": [
+      0.6000000000000001,
+      0.8699999999999999,
+      0.6000000000000001
+    ]
+  },
+  "g15_in_fabric_beige": {
+    "texture_of": "g15_in_fabric_base",
+    "tile_m": 0.5,
+    "tint": [
+      1,
+      1,
+      0.99
+    ]
+  },
+  "g15_in_fabric_grey": {
+    "texture_of": "g15_in_fabric_base",
+    "tile_m": 0.5,
+    "tint": [
+      0.9299999999999999,
+      0.9299999999999999,
+      0.99
+    ]
+  },
+  "g15_in_plastic_black": {
+    "texture_of": "g15_in_steel_painted",
+    "tile_m": 0.8,
+    "tint": [
+      0.07,
+      0.07,
+      0.08
+    ]
+  },
+  "g15_in_fabric_base": {
+    "ambientcg": "Fabric084",
+    "tile_m": 0.5,
+    "metallic": 0.0,
+    "desaturate": true
+  },
+  "g15_in_grime": {
+    "special": "grime"
+  }
 }

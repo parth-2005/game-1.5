@@ -1,0 +1,57 @@
+{
+  "fbx": "A-1006_building_s6.fbx",
+  "generator": "ArtSource/Scripts/build_building_blender.py",
+  "id": "A-1006",
+  "lod_tris": [],
+  "meta": {
+    "merged_modules": 243,
+    "tris_before_weld": 24252
+  },
+  "name": "building_s6",
+  "origin": "procedural",
+  "params": {
+    "kind": "house",
+    "layout": "building_s6.json",
+    "palette": {
+      "accent": "g15_in_plaster_white",
+      "plaster": "g15_in_plaster_rose",
+      "steel": "g15_in_steel_painted"
+    }
+  },
+  "problems": [],
+  "seed": 6,
+  "stats": {
+    "bbox_max": [
+      10.649999618530273,
+      14.800000190734863,
+      8.449999809265137
+    ],
+    "bbox_min": [
+      -0.6500000357627869,
+      -1.3300000429153442,
+      -0.20000000298023224
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_glass",
+      "g15_in_cement_weathered",
+      "g15_in_granite",
+      "g15_in_plaster_rose",
+      "g15_in_plaster_white",
+      "g15_in_rcc",
+      "g15_in_steel_painted",
+      "g15_in_teak",
+      "g15_in_tile_floor",
+      "g15_plaster",
+      "g15_trim_white",
+      "g15_wood_dark",
+      "g15_wood_light"
+    ],
+    "size": [
+      11.299999237060547,
+      16.130001068115234,
+      8.649999618530273
+    ],
+    "tris": 21862
+  }
+}

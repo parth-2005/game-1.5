@@ -1,0 +1,36 @@
+{
+  "fbx": "A-0214_headroom_in.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0214",
+  "lod_tris": [],
+  "meta": {},
+  "name": "headroom_in",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.0999999046325684,
+      2.0999999046325684,
+      2.450000047683716
+    ],
+    "bbox_min": [
+      -0.10000000149011612,
+      -0.10000000149011612,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_plaster_white",
+      "g15_in_rcc",
+      "g15_in_teak"
+    ],
+    "size": [
+      2.1999998092651367,
+      2.1999998092651367,
+      2.450000047683716
+    ],
+    "tris": 36
+  }
+}

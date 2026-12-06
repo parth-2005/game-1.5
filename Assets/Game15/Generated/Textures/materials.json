@@ -4,6 +4,7 @@
       "hasAo": false,
       "name": "g15_plaster",
       "special": "",
+      "textureOf": "",
       "tile_m": 2.0,
       "tint": [
         1.0,
@@ -15,6 +16,7 @@
       "hasAo": false,
       "name": "g15_trim_white",
       "special": "",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,
@@ -26,6 +28,7 @@
       "hasAo": true,
       "name": "g15_brick",
       "special": "",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,
@@ -37,6 +40,7 @@
       "hasAo": true,
       "name": "g15_roof_tile",
       "special": "",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,
@@ -48,6 +52,7 @@
       "hasAo": true,
       "name": "g15_wood_floor",
       "special": "",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,
@@ -59,6 +64,7 @@
       "hasAo": false,
       "name": "g15_wood_dark",
       "special": "",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,
@@ -70,6 +76,7 @@
       "hasAo": false,
       "name": "g15_wood_light",
       "special": "",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,
@@ -81,6 +88,7 @@
       "hasAo": true,
       "name": "g15_fabric",
       "special": "",
+      "textureOf": "",
       "tile_m": 0.5,
       "tint": [
         1,
@@ -92,6 +100,7 @@
       "hasAo": false,
       "name": "g15_metal",
       "special": "",
+      "textureOf": "",
       "tile_m": 0.5,
       "tint": [
         1,
@@ -103,6 +112,7 @@
       "hasAo": true,
       "name": "g15_concrete",
       "special": "",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,
@@ -114,6 +124,271 @@
       "hasAo": false,
       "name": "g15_glass",
       "special": "glass",
+      "textureOf": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_plaster_white",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 2.0,
+      "tint": [
+        0.97,
+        0.96,
+        0.92
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_plaster_ochre",
+      "special": "",
+      "textureOf": "g15_in_plaster_white",
+      "tile_m": 2.0,
+      "tint": [
+        1.0,
+        0.8,
+        0.48
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_plaster_teal",
+      "special": "",
+      "textureOf": "g15_in_plaster_white",
+      "tile_m": 2.0,
+      "tint": [
+        0.55,
+        0.82,
+        0.78
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_plaster_rose",
+      "special": "",
+      "textureOf": "g15_in_plaster_white",
+      "tile_m": 2.0,
+      "tint": [
+        0.96,
+        0.7,
+        0.66
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_plaster_cream",
+      "special": "",
+      "textureOf": "g15_in_plaster_white",
+      "tile_m": 2.0,
+      "tint": [
+        1.0,
+        0.93,
+        0.74
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_plaster_sky",
+      "special": "",
+      "textureOf": "g15_in_plaster_white",
+      "tile_m": 2.0,
+      "tint": [
+        0.66,
+        0.78,
+        0.92
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_rcc",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 1.5,
+      "tint": [
+        0.92,
+        0.92,
+        0.88
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_cement_weathered",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 1.5,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_tile_floor",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 1.2,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_tile_white",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_granite",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_corrugated",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_steel_painted",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 0.8,
+      "tint": [
+        0.35,
+        0.55,
+        0.42
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_steel_blue",
+      "special": "",
+      "textureOf": "g15_in_steel_painted",
+      "tile_m": 0.8,
+      "tint": [
+        0.3,
+        0.42,
+        0.62
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_teak",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_fabric_maroon",
+      "special": "",
+      "textureOf": "g15_in_fabric_base",
+      "tile_m": 0.5,
+      "tint": [
+        0.9299999999999999,
+        0.33,
+        0.36
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_fabric_green",
+      "special": "",
+      "textureOf": "g15_in_fabric_base",
+      "tile_m": 0.5,
+      "tint": [
+        0.6000000000000001,
+        0.8699999999999999,
+        0.6000000000000001
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_fabric_beige",
+      "special": "",
+      "textureOf": "g15_in_fabric_base",
+      "tile_m": 0.5,
+      "tint": [
+        1,
+        1,
+        0.99
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_fabric_grey",
+      "special": "",
+      "textureOf": "g15_in_fabric_base",
+      "tile_m": 0.5,
+      "tint": [
+        0.9299999999999999,
+        0.9299999999999999,
+        0.99
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_plastic_black",
+      "special": "",
+      "textureOf": "g15_in_steel_painted",
+      "tile_m": 0.8,
+      "tint": [
+        0.07,
+        0.07,
+        0.08
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_in_fabric_base",
+      "special": "",
+      "textureOf": "",
+      "tile_m": 0.5,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_in_grime",
+      "special": "grime",
+      "textureOf": "",
       "tile_m": 1.0,
       "tint": [
         1,

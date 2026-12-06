@@ -1,0 +1,46 @@
+{
+  "fbx": "A-0205_wall_in_shopfront_2m.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0205",
+  "lod_tris": [],
+  "meta": {
+    "opening": {
+      "height": 2.35,
+      "x0": 0.1,
+      "x1": 1.9
+    }
+  },
+  "name": "wall_in_shopfront_2m",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.0,
+      0.11500000208616257,
+      2.799999952316284
+    ],
+    "bbox_min": [
+      0.0,
+      -0.4000000059604645,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_corrugated",
+      "g15_in_granite",
+      "g15_in_plaster_ochre",
+      "g15_in_plaster_white",
+      "g15_in_rcc",
+      "g15_plaster",
+      "g15_trim_white"
+    ],
+    "size": [
+      2.0,
+      0.5149999856948853,
+      2.799999952316284
+    ],
+    "tris": 180
+  }
+}

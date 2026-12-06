@@ -1,0 +1,35 @@
+{
+  "fbx": "A-0213_water_tank_in.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0213",
+  "lod_tris": [],
+  "meta": {},
+  "name": "water_tank_in",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.550000011920929,
+      0.550000011920929,
+      1.4500000476837158
+    ],
+    "bbox_min": [
+      -0.550000011920929,
+      -0.550000011920929,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_plastic_black",
+      "g15_in_rcc"
+    ],
+    "size": [
+      1.100000023841858,
+      1.100000023841858,
+      1.4500000476837158
+    ],
+    "tris": 148
+  }
+}

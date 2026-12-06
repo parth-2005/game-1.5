@@ -1,0 +1,704 @@
+{
+  "assets": {
+    "A-0201": {
+      "fbx": "A-0201_wall_in_solid_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0201",
+      "lod_tris": [],
+      "meta": {},
+      "name": "wall_in_solid_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.073,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.17000000178813934,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_cement_weathered",
+          "g15_in_plaster_white",
+          "g15_in_rcc",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.2849999964237213,
+          2.799999952316284
+        ],
+        "tris": 72
+      }
+    },
+    "A-0202": {
+      "fbx": "A-0202_wall_in_door_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0202",
+      "lod_tris": [],
+      "meta": {
+        "opening": {
+          "height": 2.1,
+          "x0": 0.44999999999999996,
+          "x1": 1.55
+        }
+      },
+      "name": "wall_in_door_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.031,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.800000011920929,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_cement_weathered",
+          "g15_in_granite",
+          "g15_in_plaster_white",
+          "g15_in_rcc",
+          "g15_in_teak",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.9150000214576721,
+          2.799999952316284
+        ],
+        "tris": 216
+      }
+    },
+    "A-0203": {
+      "fbx": "A-0203_wall_in_window_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0203",
+      "lod_tris": [],
+      "meta": {
+        "opening": {
+          "x0": 0.4,
+          "x1": 1.6,
+          "z0": 0.9,
+          "z1": 2.1
+        }
+      },
+      "name": "wall_in_window_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.032,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.6499999761581421,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_glass",
+          "g15_in_cement_weathered",
+          "g15_in_granite",
+          "g15_in_plaster_white",
+          "g15_in_rcc",
+          "g15_in_steel_painted",
+          "g15_in_teak",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.7649999856948853,
+          2.799999952316284
+        ],
+        "tris": 456
+      }
+    },
+    "A-0204": {
+      "fbx": "A-0204_wall_in_louver_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0204",
+      "lod_tris": [],
+      "meta": {},
+      "name": "wall_in_louver_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.031,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.550000011920929,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_cement_weathered",
+          "g15_in_granite",
+          "g15_in_plaster_white",
+          "g15_in_rcc",
+          "g15_in_teak",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.6650000214576721,
+          2.799999952316284
+        ],
+        "tris": 336
+      }
+    },
+    "A-0205": {
+      "fbx": "A-0205_wall_in_shopfront_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0205",
+      "lod_tris": [],
+      "meta": {
+        "opening": {
+          "height": 2.35,
+          "x0": 0.1,
+          "x1": 1.9
+        }
+      },
+      "name": "wall_in_shopfront_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.4000000059604645,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_corrugated",
+          "g15_in_granite",
+          "g15_in_plaster_ochre",
+          "g15_in_plaster_white",
+          "g15_in_rcc",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.5149999856948853,
+          2.799999952316284
+        ],
+        "tris": 180
+      }
+    },
+    "A-0206": {
+      "fbx": "A-0206_column_in.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0206",
+      "lod_tris": [],
+      "meta": {},
+      "name": "column_in",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.18000000715255737,
+          0.18000000715255737,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          -0.18000000715255737,
+          -0.18000000715255737,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_cement_weathered",
+          "g15_in_plaster_white",
+          "g15_in_rcc"
+        ],
+        "size": [
+          0.36000001430511475,
+          0.36000001430511475,
+          2.799999952316284
+        ],
+        "tris": 36
+      }
+    },
+    "A-0207": {
+      "fbx": "A-0207_band_in_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0207",
+      "lod_tris": [],
+      "meta": {},
+      "name": "band_in_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.028,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.10000000149011612,
+          0.20000000298023224
+        ],
+        "bbox_min": [
+          0.0,
+          -0.15000000596046448,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_rcc",
+          "g15_plaster"
+        ],
+        "size": [
+          2.0,
+          0.25,
+          0.20000000298023224
+        ],
+        "tris": 24
+      }
+    },
+    "A-0208": {
+      "fbx": "A-0208_balcony_in_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0208",
+      "lod_tris": [],
+      "meta": {},
+      "name": "balcony_in_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          -0.10000000149011612,
+          0.9800000190734863
+        ],
+        "bbox_min": [
+          0.0,
+          -1.3300000429153442,
+          -0.20000000298023224
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_rcc",
+          "g15_in_steel_painted"
+        ],
+        "size": [
+          2.0,
+          1.2300000190734863,
+          1.1800000667572021
+        ],
+        "tris": 264
+      }
+    },
+    "A-0209": {
+      "fbx": "A-0209_parapet_in_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0209",
+      "lod_tris": [],
+      "meta": {},
+      "name": "parapet_in_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.10000000149011612,
+          1.0199999809265137
+        ],
+        "bbox_min": [
+          0.0,
+          -0.11999999731779099,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_plaster_white",
+          "g15_in_rcc",
+          "g15_in_steel_painted"
+        ],
+        "size": [
+          2.0,
+          0.2199999988079071,
+          1.0199999809265137
+        ],
+        "tris": 48
+      }
+    },
+    "A-0210": {
+      "fbx": "A-0210_roof_flat_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0210",
+      "lod_tris": [],
+      "meta": {},
+      "name": "roof_flat_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.027,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          2.0,
+          0.20000000298023224
+        ],
+        "bbox_min": [
+          0.0,
+          0.0,
+          -0.20000000298023224
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_rcc",
+          "g15_plaster"
+        ],
+        "size": [
+          2.0,
+          2.0,
+          0.4000000059604645
+        ],
+        "tris": 24
+      }
+    },
+    "A-0211": {
+      "fbx": "A-0211_roof_tile_in_2x8.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0211",
+      "lod_tris": [],
+      "meta": {},
+      "name": "roof_tile_in_2x8",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.03,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          8.399999618530273,
+          2.200000047683716
+        ],
+        "bbox_min": [
+          0.0,
+          -0.41999998688697815,
+          -0.07999999821186066
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_rcc",
+          "g15_plaster",
+          "g15_roof_tile"
+        ],
+        "size": [
+          2.0,
+          8.819999694824219,
+          2.2799999713897705
+        ],
+        "tris": 20
+      }
+    },
+    "A-0212": {
+      "fbx": "A-0212_roof_sheet_in_2x8.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0212",
+      "lod_tris": [],
+      "meta": {},
+      "name": "roof_sheet_in_2x8",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          8.300000190734863,
+          1.0
+        ],
+        "bbox_min": [
+          0.0,
+          -0.30000001192092896,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_corrugated",
+          "g15_plaster"
+        ],
+        "size": [
+          2.0,
+          8.600000381469727,
+          1.0
+        ],
+        "tris": 8
+      }
+    },
+    "A-0213": {
+      "fbx": "A-0213_water_tank_in.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0213",
+      "lod_tris": [],
+      "meta": {},
+      "name": "water_tank_in",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.550000011920929,
+          0.550000011920929,
+          1.4500000476837158
+        ],
+        "bbox_min": [
+          -0.550000011920929,
+          -0.550000011920929,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_plastic_black",
+          "g15_in_rcc"
+        ],
+        "size": [
+          1.100000023841858,
+          1.100000023841858,
+          1.4500000476837158
+        ],
+        "tris": 148
+      }
+    },
+    "A-0214": {
+      "fbx": "A-0214_headroom_in.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0214",
+      "lod_tris": [],
+      "meta": {},
+      "name": "headroom_in",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.03,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0999999046325684,
+          2.0999999046325684,
+          2.450000047683716
+        ],
+        "bbox_min": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_plaster_white",
+          "g15_in_rcc",
+          "g15_in_teak"
+        ],
+        "size": [
+          2.1999998092651367,
+          2.1999998092651367,
+          2.450000047683716
+        ],
+        "tris": 36
+      }
+    },
+    "A-0215": {
+      "fbx": "A-0215_porch_in_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0215",
+      "lod_tris": [],
+      "meta": {},
+      "name": "porch_in_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.049999952316284,
+          -0.10000000149011612,
+          3.119999885559082
+        ],
+        "bbox_min": [
+          -0.05000000074505806,
+          -2.049999952316284,
+          -0.15000000596046448
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_cement_weathered",
+          "g15_in_granite",
+          "g15_in_plaster_white",
+          "g15_in_rcc"
+        ],
+        "size": [
+          2.0999999046325684,
+          1.9499999284744263,
+          3.2699999809265137
+        ],
+        "tris": 164
+      }
+    },
+    "A-0216": {
+      "fbx": "A-0216_ac_unit_in.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0216",
+      "lod_tris": [],
+      "meta": {},
+      "name": "ac_unit_in",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.8500000238418579,
+          0.3499999940395355,
+          0.6000000238418579
+        ],
+        "bbox_min": [
+          0.0,
+          -0.019999999552965164,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_plaster_white",
+          "g15_in_steel_painted"
+        ],
+        "size": [
+          0.8500000238418579,
+          0.3700000047683716,
+          0.6000000238418579
+        ],
+        "tris": 84
+      }
+    },
+    "A-0218": {
+      "fbx": "A-0218_door_leaf_in.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0218",
+      "lod_tris": [],
+      "meta": {},
+      "name": "door_leaf_in",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          1.0,
+          0.05999999865889549,
+          2.049999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.05999999865889549,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_teak",
+          "g15_metal"
+        ],
+        "size": [
+          1.0,
+          0.11999999731779099,
+          2.049999952316284
+        ],
+        "tris": 132
+      }
+    },
+    "A-0219": {
+      "fbx": "A-0219_floor_slab_tile_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0219",
+      "lod_tris": [],
+      "meta": {},
+      "name": "floor_slab_tile_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.029,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          2.0,
+          0.0
+        ],
+        "bbox_min": [
+          0.0,
+          0.0,
+          -0.20000000298023224
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_in_tile_floor",
+          "g15_plaster"
+        ],
+        "size": [
+          2.0,
+          2.0,
+          0.20000000298023224
+        ],
+        "tris": 24
+      }
+    }
+  },
+  "blender": "5.3.0",
+  "seed": 1
+}

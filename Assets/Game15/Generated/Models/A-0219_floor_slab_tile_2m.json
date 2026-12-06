@@ -1,0 +1,35 @@
+{
+  "fbx": "A-0219_floor_slab_tile_2m.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0219",
+  "lod_tris": [],
+  "meta": {},
+  "name": "floor_slab_tile_2m",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.0,
+      2.0,
+      0.0
+    ],
+    "bbox_min": [
+      0.0,
+      0.0,
+      -0.20000000298023224
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_tile_floor",
+      "g15_plaster"
+    ],
+    "size": [
+      2.0,
+      2.0,
+      0.20000000298023224
+    ],
+    "tris": 24
+  }
+}

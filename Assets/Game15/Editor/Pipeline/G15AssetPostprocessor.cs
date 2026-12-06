@@ -15,7 +15,7 @@ namespace Game15.Editor
             else { ti.textureType = TextureImporterType.Default; ti.sRGBTexture = n.EndsWith("_albedo"); }
             ti.maxTextureSize = 2048; ti.mipmapEnabled = true; ti.anisoLevel = 8; ti.streamingMipmaps = true;
             ti.textureCompression = TextureImporterCompression.CompressedHQ; ti.alphaIsTransparency = false;
-            ti.alphaSource = n.EndsWith("_ms") ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None;
+            ti.alphaSource = (n.EndsWith("_ms") || n.Contains("_grime")) ? TextureImporterAlphaSource.FromInput : TextureImporterAlphaSource.None; if (n.Contains("_grime")) { ti.alphaIsTransparency = true; ti.mipmapEnabled = true; ti.wrapMode = TextureWrapMode.Clamp; }
         }
 
         void OnPreprocessModel()

@@ -1,0 +1,36 @@
+{
+  "fbx": "A-0209_parapet_in_2m.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0209",
+  "lod_tris": [],
+  "meta": {},
+  "name": "parapet_in_2m",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.0,
+      0.10000000149011612,
+      1.0199999809265137
+    ],
+    "bbox_min": [
+      0.0,
+      -0.11999999731779099,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_in_plaster_white",
+      "g15_in_rcc",
+      "g15_in_steel_painted"
+    ],
+    "size": [
+      2.0,
+      0.2199999988079071,
+      1.0199999809265137
+    ],
+    "tris": 48
+  }
+}
