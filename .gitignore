@@ -28,3 +28,11 @@ __pycache__/
 *.blend1
 *.blend2
 /Assets/Resources/buildinfo.txt*
+
+# Private reference board: owner-supplied images, never committed or redistributed
+/ArtSource/References/board/
+
+# Isolated generative-AI environment and model cache (never committed)
+/Tools/ai/venv/
+/Tools/ai/models/
+/ArtSource/AI/
