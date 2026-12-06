@@ -6,13 +6,13 @@ Entry format: **Hypothesis → Method → Result → Decision**, plus agent time
 
 | ID | Question | Status | Evidence |
 |---|---|---|---|
-| R1 | Usable 3D assets from agents? | NOT TESTED | — |
+| R1 | Usable 3D assets from agents? | **PARTIAL (pending G1)** | E1: repeatable source→prefab pipeline for procedural assets (17 kit assets + merged shell), 23 automated tests; visual quality self-assessed ≈ L1.5–L2⁻, human verdict pending |
 | R2 | Convincing complex scenes? | NOT TESTED | — |
 | R3 | Believable characters? | NOT TESTED | — |
 | R4 | Living world scales? | NOT TESTED | — |
 | R5 | Cinematics? | NOT TESTED | — |
 | R6 | Systems coexist efficiently? | NOT TESTED | — |
-| R7 | Workflow scales economically? | NOT TESTED | — |
+| R7 | Workflow scales economically? | **PARTIAL (early data)** | E1 variation: 12/12 valid variants at ≈0.7 s machine time each; visual variety low; cost ledger starts at E1 (no paid assets) |
 
 ## Entries
 
@@ -38,3 +38,24 @@ Entry format: **Hypothesis → Method → Result → Decision**, plus agent time
 - **Limitations:** Mono backend (IL2CPP pending, installed before final E8). Windowed 1080p under Wayland/XWayland session; compositor effects not isolated. Draw/tri counters are for an empty scene. Quality level 0 = "PC" in the Standalone build (Mobile level is excluded).
 - **Decision:** E0 accepted on automated criteria; E0 has no mandatory human gate. Merge to `main`, proceed to E1.
 - **Agent time:** ~45 min wall-clock including the ~14 min benchmark run (git timestamps 12:34→12:59 plus setup). **Human review time:** 0 (TerraBlock Editor close only).
+
+### 2026-12-06 — E1: Asset pipeline and furnished two-storey house (awaiting G1)
+- **Hypothesis:** An agent can produce a source→FBX→prefab pipeline that yields a furnished, enterable, collision-correct two-storey house with PBR materials, regenerable and varied by seed, and we can compare Blender-automated vs Unity-modular assembly.
+- **Method:** Procedural Blender kit (`g15bl`: 12 architecture modules, 8 furniture/props incl. 2 LOD chains, orientation probe) → explicit FBX + JSON sidecars → Unity postprocessor/material builder/prefab generator → house assembly from one seeded layout JSON (route A: Unity instancing; route B: Blender merged shell with welded verts). 10 CC0 PBR sets from ambientCG (licence page verified), repacked to URP maps. Automated captures (15 views, turntables, variant sheet) inspected by the agent. Tests: 16 EditMode + 7 PlayMode (both routes) + licence gate + 12-seed variation test.
+- **Result (automated): PASS on all technical criteria; creative approval pending G1.**
+  - 0 missing materials/references, scale checks pass (wall 2.8×2.0×0.2 m, riser 0.20 m, door 2.05 m), LODs present, textures correctly imported, licence gate 0 violations (32 manifest rows: 10 downloaded CC0, 22 procedural; no AI assets).
+  - Physical traversal: from outside to all 8 rooms on both floors incl. stairs, all 10 doors passable, closed door blocks / open door passes — both routes. Idempotent regeneration: whole pipeline ≈ 2 min; scene regeneration is semantically identical.
+  - **Route comparison (static):** modular = 177 renderers, 22.2 k tris, 24 unique meshes (1.17 MB), 123 mesh colliders, 470 KB prefab; Blender shell = 52 renderers, 21.2 k tris, 14 meshes (2.63 MB, 2.2× memory), 1 mesh collider, 130 KB prefab. Authoring: layout 0.04 s + Blender 0.4 s + Unity import/prefab ≈ 25 s + scene/bake ≈ 16 s (B) vs ≈ 17 s (A). Modular = flexible, cheap per-variant memory, many draw calls/colliders; merged shell = far fewer draws/colliders but higher mesh memory and no per-module culling/instancing (GPU time equal within ~8%). Recommendation: modular instancing for repeated building kits (E2), merged shells only for unique hero buildings.
+  - **Variation (R7):** 12 seeds, 12/12 valid (all rooms reachable, all doorways passable, no required item skipped); ≈ 0.04 s layout + 0.2 s Unity (bake + verify) + 0.4 s Blender each; 11/12 needed a graceful degradation (4→2 chairs/table only, optional lamps/wardrobes dropped) → furnished density is limited by door keep-outs in 4×4 m rooms. Visually the 12 houses are consistent but **barely distinguishable** (same footprint, brick, silhouette; only windows, door position, roof pitch vary).
+  - **Benchmarks** (standalone Mono/Vulkan, RTX 4050, 1080p windowed, MSAA 4x, 4096 shadow map, soft shadows, shadowed room lights, physics 60 Hz; 3×30 s, 6 s warm-up; commit 086fedc; no throttling, no frame > 50 ms). Software caps hit 100 % of frames in budget at 24/30/60 FPS in all four scenarios (p99 41.8 / 33.4 / 16.7 ms; 1% low 23.9 / 29.9 / ≥59.7). Best GPU-cost estimate (60 FPS cap, least down-clocked): modular exterior 3.9 ms, interior 4.9 ms; Blender shell 4.2 / 5.2 ms of a 16.7 ms budget. Draw calls (incl. shadow passes): modular 5141 / 2485, Blender 1389 / 867 (exterior/interior); triangles 222 k / 141 k vs 469 k / 408 k. RSS 630–720 MB; VRAM +485–500 MB over idle. Limitation: capped runs show headroom, not throughput; GPU ms at 24/30 FPS are inflated by down-clocking, and the CPU frame time reads as the cap (CPU headroom not yet separated; E2 will add per-thread timing). Quality-first changes are therefore affordable here; they must be re-tested at district density.
+  - **Vsync finding:** display-synced 60 Hz (vsync 1) is *worse* than a software 60 FPS cap on this Wayland/XWayland setup: p99 18.0–18.3 ms, 1% low 54.6–55.6, worst trial 66.6 % in budget (modular interior) and 84.7 % (Blender interior, frames pacing at 30 ms). 24 FPS cannot be display-synced on a 60 Hz panel. Recommendation: software cap, vsync off, until the human checks for tearing/judder (compositor already prevents tearing in windowed mode).
+- **Failed / revised approaches (what broke and what fixed it):**
+  1. Capture tool: first frame black (texture streaming) → warm-up render + streaming off; cameras placed inside a wardrobe → per-room collision-free camera selection.
+  2. Exporter axes: Unity maps FBX to (−x, z, −y) regardless of settings → bake 180° rotation; ADR-003.
+  3. Navigation, five wrong theories before the data showed the causes: (a) default agent radius 0.5 m vs 0.9 m doors → agent 0.3 m; (b) carving obstacles for open leaves closed the doorway; (c) hand-placed furniture parked in door approaches → constraint-based furniture placement; (d) adjacent doors swinging into each other → door-plan solver; (e) **stair foot against the back wall was physically un-enterable** → 8×10 m footprint with a 2.4 m landing; native step bake works only with that landing (ramp proxy tried and discarded). Doors 1.1 m opening / 1.0 m clear; fully open leaf collider disabled.
+  4. 0.45 m furniture aisles created agent-unreachable pockets → 0.7 m; variation test caught it (9/12 variants failed initially).
+  5. Test harness: CharacterController `minMoveDistance` discards tiny moves at ~1 kHz batch frame rates; `skipped` fixed-frame loops; path time budget too short. Not asset bugs.
+  6. Uncapped benchmarks were run first and discarded on owner direction (24/30/60 targets, quality over fps).
+- **Limitations / not yet tested:** visual quality judgement; source of the roof/plaster/metal look (single fabric colour); no SSAO/GI (E5); ground is a placeholder plane; Mono not IL2CPP; 30-s benchmark trials (120 s later); 3 downloaded materials unused variety; no AI/generative route yet (deferred); original character/rig not part of E1.
+- **Effort:** agent ≈ 3.3 h wall-clock (13:03–16:21) incl. ≈ 75 min of benchmark runs and ≈ 20 min paused at the owner's request; ≈ 25 distinct debug/iteration loops, 0 asset-quality interventions by the human. Human time so far: 2 direction messages; G1 review budget 15–20 min.
+- **Decision:** Hold at **G1**. Branch `e1/asset-pipeline` not yet merged to `main`; tag `bench/E1-house` created. Awaiting ACCEPT / REVISE / DEFER.

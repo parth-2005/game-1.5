@@ -1,0 +1,205 @@
+{
+  "id": "E1-e1_modular_interior",
+  "args": {
+    "id": "E1-e1_modular_interior",
+    "build": "Builds/Linux/Game15.x86_64",
+    "trials": 3,
+    "duration": 30.0,
+    "warmup": 6.0,
+    "scenario": "e1_modular_interior",
+    "seed": 1,
+    "scene": "E1_House",
+    "modes": "24:0,30:0,60:0,60:1"
+  },
+  "env": {
+    "date": "2026-12-06T15:42:54",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 620.70.10, 6141 MiB",
+    "kernel": "7.3.6-200.fc44.x86_64",
+    "ac_online": [
+      "1"
+    ],
+    "platform_profile": "performance",
+    "cpu_governor": "performance",
+    "mem_available_mb": 10564,
+    "commit": "086fedc",
+    "dirty": true
+  },
+  "runs": {
+    "cap24": {
+      "budget_fps": 24,
+      "vsync": 0,
+      "pct_frames_within_budget_median": 100.0,
+      "pct_frames_within_budget_worst": 100.0,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 23.98975744013429,
+        "p95Ms": 41.754295349121094,
+        "p99Ms": 41.77705383300781,
+        "onePercentLowFps": 23.936584997047007,
+        "worst1PctMeanFps": 23.929867315707476,
+        "spikesOver50Ms": 0,
+        "maxMs": 41.800331115722656
+      },
+      "worst_trial": {
+        "avgFps": 23.989740986913016,
+        "p95Ms": 41.755001068115234,
+        "p99Ms": 41.7761344909668,
+        "onePercentLowFps": 23.937111754947765,
+        "worst1PctMeanFps": 23.931754276880508,
+        "spikesOver50Ms": 0,
+        "maxMs": 41.801204681396484
+      },
+      "cpuTimeMs": "41.684 (n=720/720)",
+      "gpuTimeMs": "11.695 (n=720/720)",
+      "drawCalls": "2485.3",
+      "triangles": "141191.8",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 641.3,
+      "vram_peak_delta_mb": 487.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000001",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": false,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cap30": {
+      "budget_fps": 30,
+      "vsync": 0,
+      "pct_frames_within_budget_median": 100.0,
+      "pct_frames_within_budget_worst": 100.0,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 29.987743706322995,
+        "p95Ms": 33.42020797729492,
+        "p99Ms": 33.44123458862305,
+        "onePercentLowFps": 29.90320220833615,
+        "worst1PctMeanFps": 29.892061891230743,
+        "spikesOver50Ms": 0,
+        "maxMs": 33.47626876831055
+      },
+      "worst_trial": {
+        "avgFps": 29.985268235489215,
+        "p95Ms": 33.42301940917969,
+        "p99Ms": 33.45897674560547,
+        "onePercentLowFps": 29.887345557611557,
+        "worst1PctMeanFps": 29.874568007987197,
+        "spikesOver50Ms": 0,
+        "maxMs": 33.49844741821289
+      },
+      "cpuTimeMs": "33.347 (n=900/900)",
+      "gpuTimeMs": "9.329 (n=900/900)",
+      "drawCalls": "2486.0",
+      "triangles": "141186.0",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 642.8,
+      "vram_peak_delta_mb": 486.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000001",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": false,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cap60": {
+      "budget_fps": 60,
+      "vsync": 0,
+      "pct_frames_within_budget_median": 100.0,
+      "pct_frames_within_budget_worst": 100.0,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 59.98289828940854,
+        "p95Ms": 16.693225860595703,
+        "p99Ms": 16.757341384887695,
+        "onePercentLowFps": 59.67533733613805,
+        "worst1PctMeanFps": 59.62872996592401,
+        "spikesOver50Ms": 0,
+        "maxMs": 16.80176544189453
+      },
+      "worst_trial": {
+        "avgFps": 59.98289073298895,
+        "p95Ms": 16.69101333618164,
+        "p99Ms": 16.754791259765625,
+        "onePercentLowFps": 59.68442008593478,
+        "worst1PctMeanFps": 59.60663043725415,
+        "spikesOver50Ms": 0,
+        "maxMs": 16.832916259765625
+      },
+      "cpuTimeMs": "16.671 (n=1800/1800)",
+      "gpuTimeMs": "4.931 (n=1800/1800)",
+      "drawCalls": "2487.3",
+      "triangles": "141207.5",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 640.3,
+      "vram_peak_delta_mb": 482.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000001",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": false,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "vsync1_60fps": {
+      "budget_fps": 60,
+      "vsync": 1,
+      "pct_frames_within_budget_median": 99.5,
+      "pct_frames_within_budget_worst": 66.5741254858412,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 59.97040002397407,
+        "p95Ms": 17.441801071166992,
+        "p99Ms": 17.978309631347656,
+        "onePercentLowFps": 55.622581905940834,
+        "worst1PctMeanFps": 52.54540555289486,
+        "spikesOver50Ms": 0,
+        "maxMs": 30.744495391845703
+      },
+      "worst_trial": {
+        "avgFps": 59.90009637254512,
+        "p95Ms": 17.421274185180664,
+        "p99Ms": 18.0561580657959,
+        "onePercentLowFps": 55.38276727286287,
+        "worst1PctMeanFps": 49.105693842224426,
+        "spikesOver50Ms": 0,
+        "maxMs": 28.42865753173828
+      },
+      "cpuTimeMs": "16.675 (n=1800/1800)",
+      "gpuTimeMs": "4.840 (n=1754/1800)",
+      "drawCalls": "2485.9",
+      "triangles": "141126.4",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 720.2,
+      "vram_peak_delta_mb": 497.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000001",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": false,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

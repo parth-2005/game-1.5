@@ -4,16 +4,15 @@
     "id": "E1-e1_modular_exterior",
     "build": "Builds/Linux/Game15.x86_64",
     "trials": 3,
-    "duration": 45.0,
-    "warmup": 8.0,
+    "duration": 30.0,
+    "warmup": 6.0,
     "scenario": "e1_modular_exterior",
     "seed": 1,
     "scene": "E1_House",
-    "fps": "0,60",
-    "vsync": 0
+    "modes": "24:0,30:0,60:0,60:1"
   },
   "env": {
-    "date": "2026-12-06T14:18:29",
+    "date": "2026-12-06T14:34:06",
     "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 620.70.10, 6141 MiB",
     "kernel": "7.3.6-200.fc44.x86_64",
     "ac_online": [
@@ -21,44 +20,48 @@
     ],
     "platform_profile": "performance",
     "cpu_governor": "performance",
-    "mem_available_mb": 8364,
-    "commit": "6f81c84",
-    "dirty": true
+    "mem_available_mb": 8624,
+    "commit": "086fedc",
+    "dirty": false
   },
   "runs": {
-    "fps_cap_0": {
+    "cap24": {
+      "budget_fps": 24,
+      "vsync": 0,
+      "pct_frames_within_budget_median": 100.0,
+      "pct_frames_within_budget_worst": 100.0,
       "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
       "graphicsApi": "Vulkan",
       "median_trial": {
-        "avgFps": 710.8852038797523,
-        "p95Ms": 1.863215684890747,
-        "p99Ms": 2.2367982864379883,
-        "onePercentLowFps": 447.0675814011195,
-        "worst1PctMeanFps": 391.0350700605653,
+        "avgFps": 23.994262031962982,
+        "p95Ms": 41.7519416809082,
+        "p99Ms": 41.78824234008789,
+        "onePercentLowFps": 23.930176145281173,
+        "worst1PctMeanFps": 23.927734670536235,
         "spikesOver50Ms": 0,
-        "maxMs": 6.255860328674316
+        "maxMs": 41.79629898071289
       },
       "worst_trial": {
-        "avgFps": 384.0386587698737,
-        "p95Ms": 3.4201459884643555,
-        "p99Ms": 3.9940407276153564,
-        "onePercentLowFps": 250.373010241448,
-        "worst1PctMeanFps": 231.42582342155762,
+        "avgFps": 23.99148512957522,
+        "p95Ms": 41.757591247558594,
+        "p99Ms": 41.78752136230469,
+        "onePercentLowFps": 23.930589022733255,
+        "worst1PctMeanFps": 23.92802706425403,
         "spikesOver50Ms": 0,
-        "maxMs": 6.233801364898682
+        "maxMs": 41.80265426635742
       },
-      "cpuTimeMs": "1.407 (n=31991/31991)",
-      "gpuTimeMs": "1.155 (n=31658/31991)",
-      "drawCalls": "1459.7",
-      "triangles": "62470.1",
+      "cpuTimeMs": "41.677 (n=720/720)",
+      "gpuTimeMs": "9.562 (n=720/720)",
+      "drawCalls": "5140.6",
+      "triangles": "221601.1",
       "gcAllocPerFrameBytes": "0.0",
-      "rss_mb_peak": 708.4,
-      "vram_peak_delta_mb": 359.0,
+      "rss_mb_peak": 668.7,
+      "vram_peak_delta_mb": 482.0,
       "throttle_reason_codes_seen": [
-        "0x0000000000000020",
+        "0x0000000000000001",
         "0x0000000000000400"
       ],
-      "throttle_concerning": true,
+      "throttle_concerning": false,
       "trials": 3,
       "exit_codes": [
         0,
@@ -66,34 +69,126 @@
         0
       ]
     },
-    "fps_cap_60": {
+    "cap30": {
+      "budget_fps": 30,
+      "vsync": 0,
+      "pct_frames_within_budget_median": 100.0,
+      "pct_frames_within_budget_worst": 100.0,
       "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
       "graphicsApi": "Vulkan",
       "median_trial": {
-        "avgFps": 59.98718487678656,
-        "p95Ms": 16.688810348510742,
-        "p99Ms": 16.754344940185547,
-        "onePercentLowFps": 59.68601002128618,
-        "worst1PctMeanFps": 59.6376251692691,
+        "avgFps": 29.992939718922564,
+        "p95Ms": 33.4039421081543,
+        "p99Ms": 33.43766784667969,
+        "onePercentLowFps": 29.90639193454691,
+        "worst1PctMeanFps": 29.886229456555117,
         "spikesOver50Ms": 0,
-        "maxMs": 16.799171447753906
+        "maxMs": 33.509490966796875
       },
       "worst_trial": {
-        "avgFps": 59.986130472734565,
-        "p95Ms": 16.689199447631836,
-        "p99Ms": 16.750417709350586,
-        "onePercentLowFps": 59.700003746280906,
-        "worst1PctMeanFps": 59.613571605648644,
+        "avgFps": 29.992497112356624,
+        "p95Ms": 33.413169860839844,
+        "p99Ms": 33.43372344970703,
+        "onePercentLowFps": 29.909920188945115,
+        "worst1PctMeanFps": 29.893661730920325,
         "spikesOver50Ms": 0,
-        "maxMs": 17.005279541015625
+        "maxMs": 33.46642303466797
       },
-      "cpuTimeMs": "16.670 (n=2700/2700)",
-      "gpuTimeMs": "3.788 (n=2700/2700)",
-      "drawCalls": "1464.6",
-      "triangles": "62666.5",
+      "cpuTimeMs": "33.341 (n=900/900)",
+      "gpuTimeMs": "8.637 (n=900/900)",
+      "drawCalls": "5140.8",
+      "triangles": "221606.3",
       "gcAllocPerFrameBytes": "0.0",
-      "rss_mb_peak": 603.1,
-      "vram_peak_delta_mb": 348.0,
+      "rss_mb_peak": 630.0,
+      "vram_peak_delta_mb": 482.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000001",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": false,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "cap60": {
+      "budget_fps": 60,
+      "vsync": 0,
+      "pct_frames_within_budget_median": 100.0,
+      "pct_frames_within_budget_worst": 100.0,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 59.99288373291501,
+        "p95Ms": 16.68541717529297,
+        "p99Ms": 16.729873657226562,
+        "onePercentLowFps": 59.773314520402515,
+        "worst1PctMeanFps": 59.6950303176779,
+        "spikesOver50Ms": 0,
+        "maxMs": 16.785785675048828
+      },
+      "worst_trial": {
+        "avgFps": 59.991718981366276,
+        "p95Ms": 16.687528610229492,
+        "p99Ms": 16.7323055267334,
+        "onePercentLowFps": 59.76462708036788,
+        "worst1PctMeanFps": 59.694514140628506,
+        "spikesOver50Ms": 0,
+        "maxMs": 16.777111053466797
+      },
+      "cpuTimeMs": "16.669 (n=1800/1800)",
+      "gpuTimeMs": "3.914 (n=1800/1800)",
+      "drawCalls": "5141.3",
+      "triangles": "221626.7",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 628.9,
+      "vram_peak_delta_mb": 482.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000001",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": false,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "vsync1_60fps": {
+      "budget_fps": 60,
+      "vsync": 1,
+      "pct_frames_within_budget_median": 99.05345211581292,
+      "pct_frames_within_budget_worst": 95.29745042492918,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 59.835255873548356,
+        "p95Ms": 17.476091384887695,
+        "p99Ms": 18.315895080566406,
+        "onePercentLowFps": 54.59738634673789,
+        "worst1PctMeanFps": 45.83908539008114,
+        "spikesOver50Ms": 0,
+        "maxMs": 31.675212860107422
+      },
+      "worst_trial": {
+        "avgFps": 58.82388165227726,
+        "p95Ms": 18.232070922851562,
+        "p99Ms": 39.71140670776367,
+        "onePercentLowFps": 25.1816816099969,
+        "worst1PctMeanFps": 23.1231843006475,
+        "spikesOver50Ms": 2,
+        "maxMs": 51.060279846191406
+      },
+      "cpuTimeMs": "16.712 (n=1796/1796)",
+      "gpuTimeMs": "3.979 (n=1744/1796)",
+      "drawCalls": "5139.9",
+      "triangles": "221578.7",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 668.5,
+      "vram_peak_delta_mb": 490.0,
       "throttle_reason_codes_seen": [
         "0x0000000000000001",
         "0x0000000000000400"
