@@ -1,0 +1,29 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/Builds/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+.vs/
+.idea/
+.vscode/
+# Generated review output (reproducible); curated copies go in docs/evidence
+/Captures/
+# Benchmark raw traces (summaries are tracked)
+/benchmarks/raw/
+# Secrets / local
+.env
+*.key
+.claude/settings.local.json
+__pycache__/
+*.blend1
+*.blend2
