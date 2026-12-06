@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Game15/Scenes/Stress.unity
     guid: 3748dc53caa875271b20c5a6358b8fbf
   - enabled: 1
+    path: Assets/Game15/Scenes/Stress2.unity
+    guid: a984678a4e3e6079fb471265e6272787
+  - enabled: 1
     path: Assets/Game15/Scenes/Baseline_Empty.unity
     guid: 9302b022ebb484a428e070b08ec1cb25
   m_configObjects:

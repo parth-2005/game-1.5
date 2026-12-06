@@ -224,5 +224,14 @@
   },
   "g15_in_grime": {
     "special": "grime"
+  },
+  "g15_in_plastic_white": {
+    "texture_of": "g15_in_steel_painted",
+    "tile_m": 0.8,
+    "tint": [
+      0.93,
+      0.93,
+      0.9
+    ]
   }
 }

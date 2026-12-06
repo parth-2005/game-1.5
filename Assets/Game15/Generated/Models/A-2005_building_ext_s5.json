@@ -1,0 +1,57 @@
+{
+  "fbx": "A-2005_building_ext_s5.fbx",
+  "generator": "ArtSource/Scripts/build_building_blender.py",
+  "id": "A-2005",
+  "lod_tris": [],
+  "meta": {
+    "merged_modules": 171,
+    "tris_before_weld": 23464
+  },
+  "name": "building_ext_s5",
+  "origin": "procedural",
+  "params": {
+    "kind": "shop",
+    "layout": "building_s5.json",
+    "palette": {
+      "accent": "g15_in_plaster_teal",
+      "plaster": "g15_in_plaster_ochre",
+      "steel": "g15_in_steel_painted"
+    }
+  },
+  "problems": [],
+  "seed": 5,
+  "stats": {
+    "bbox_max": [
+      8.649999618530273,
+      13.329999923706055,
+      11.449999809265137
+    ],
+    "bbox_min": [
+      -0.6500000357627869,
+      -1.3300000429153442,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_glass",
+      "g15_in_cement_weathered",
+      "g15_in_corrugated",
+      "g15_in_granite",
+      "g15_in_plaster_ochre",
+      "g15_in_plaster_teal",
+      "g15_in_plaster_white",
+      "g15_in_plastic_black",
+      "g15_in_rcc",
+      "g15_in_steel_painted",
+      "g15_in_teak",
+      "g15_plaster",
+      "g15_trim_white"
+    ],
+    "size": [
+      9.299999237060547,
+      14.65999984741211,
+      11.449999809265137
+    ],
+    "tris": 21740
+  }
+}

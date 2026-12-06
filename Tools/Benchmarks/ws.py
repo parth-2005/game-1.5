@@ -16,12 +16,17 @@ def configs(which):
         return out
     out = []
     ns = [1, 10, 25, 50, 100]
+    if which == "ws2":   # kit v2 buildings (Stress2 scene), 60 FPS cap only: M all-active, J merged+inactive interiors, E exterior-only
+        for rep in "MJE":
+            for n in (10, 50, 100):
+                for route in ("vis", "street") + (("enter",) if rep in "MJ" else ()): out.append((f"V{rep}{n}_{route}_cap60", dict(rep=rep, n=n, route=route, extra=[], mode=(60, 0), scene="Stress2")))
+        return out
     if which == "ws1j":   # merged shell + inactive interiors (proximity activation): the candidate open-world representation
         for n in (10, 50, 100):
             for route in ("vis", "street", "enter"):
                 out.append((f"J{n}_{route}_cap60", dict(rep="J", n=n, route=route, extra=[], mode=(60,0))))   # owner direction: 60 FPS only
         return out
-    if which not in ("ws1", "ws0", "ws1rep"): raise SystemExit("unknown set " + which)
+    if which not in ("ws1", "ws0", "ws1rep", "ws2"): raise SystemExit("unknown set " + which)
     if which == "ws1rep":   # representative 24/30 FPS cap checks
         for rep, n, route in [("F",25,"street"),("I",25,"street"),("E",100,"vis"),("I",100,"vis")]:
             for m in [(24,0),(30,0)]: out.append((f"{rep}{n}_{route}_cap{m[0]}", dict(rep=rep, n=n, route=route, extra=[], mode=m)))
@@ -39,7 +44,7 @@ def main():
     else: path.parent.mkdir(exist_ok=True); csv.writer(open(path, "w", newline="")).writerow(COLS)
     todo = [(k, c) for k, c in configs(which) if k not in done]; print(len(todo), "runs to do", flush=True); t0 = time.time()
     for i, (key, c) in enumerate(todo):
-        a = types.SimpleNamespace(build="Builds/Linux/Game15.x86_64", scene="Stress", scenario=f"{which}_{key}", seed=1, warmup=5, duration=15,
+        a = types.SimpleNamespace(build="Builds/Linux/Game15.x86_64", scene=c.get("scene", "Stress"), scenario=f"{which}_{key}", seed=1, warmup=5, duration=15,
                                   extra=["-g15-rep", c["rep"], "-g15-n", str(c["n"]), "-g15-route", c["route"], *c["extra"]])
         fps, vs = c["mode"]; outdir = ROOT / "benchmarks/raw" / f"E12_{which}" / key; outdir.mkdir(parents=True, exist_ok=True)
         try: r = bench.run_valid(a, fps, vs, 0, outdir)

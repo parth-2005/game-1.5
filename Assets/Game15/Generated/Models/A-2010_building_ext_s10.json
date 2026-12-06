@@ -1,0 +1,55 @@
+{
+  "fbx": "A-2010_building_ext_s10.fbx",
+  "generator": "ArtSource/Scripts/build_building_blender.py",
+  "id": "A-2010",
+  "lod_tris": [],
+  "meta": {
+    "merged_modules": 87,
+    "tris_before_weld": 15964
+  },
+  "name": "building_ext_s10",
+  "origin": "procedural",
+  "params": {
+    "kind": "house",
+    "layout": "building_s10.json",
+    "palette": {
+      "accent": "g15_in_plaster_sky",
+      "plaster": "g15_in_plaster_teal",
+      "steel": "g15_in_steel_painted"
+    }
+  },
+  "problems": [],
+  "seed": 10,
+  "stats": {
+    "bbox_max": [
+      10.649999618530273,
+      12.800000190734863,
+      8.399999618530273
+    ],
+    "bbox_min": [
+      -0.6500000357627869,
+      -1.3300000429153442,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_glass",
+      "g15_in_cement_weathered",
+      "g15_in_granite",
+      "g15_in_plaster_teal",
+      "g15_in_plaster_white",
+      "g15_in_rcc",
+      "g15_in_steel_painted",
+      "g15_in_teak",
+      "g15_plaster",
+      "g15_roof_tile",
+      "g15_trim_white"
+    ],
+    "size": [
+      11.299999237060547,
+      14.130000114440918,
+      8.399999618530273
+    ],
+    "tris": 14978
+  }
+}

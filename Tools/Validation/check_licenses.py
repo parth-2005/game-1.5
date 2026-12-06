@@ -14,7 +14,8 @@ for r in rows:
     if r["origin"] == "downloaded" and (not r["source_url"] or not r["license_url"] or not r["verified"]): bad.append(f"{r['id']}: downloaded row missing url/licence_url/verification")
     if r["origin"] == "ai-generated": bad.append(f"{r['id']}: ai-generated assets are not approved yet (deferred until after G1)")
 for d in (ROOT / "ArtSource/Downloads").glob("*/*"):
-    if d.is_dir() and f"DL-{d.name}" not in ids: bad.append(f"downloaded source {d.relative_to(ROOT)} has no manifest row")
+    expect = f"DL-PH-{d.name}" if d.parent.name == "polyhaven" else f"DL-{d.name}"
+    if d.is_dir() and expect not in ids: bad.append(f"downloaded source {d.relative_to(ROOT)} has no manifest row (expected {expect})")
 mats = json.load(open(ROOT / "ArtSource/materials.json"))
 for name, m in mats.items():
     if name.startswith("_") or "ambientcg" not in m: continue

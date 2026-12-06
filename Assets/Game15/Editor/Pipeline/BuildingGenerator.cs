@@ -109,6 +109,31 @@ namespace Game15.Editor
                 UnityEngine.Object.DestroyImmediate(cam.gameObject); }
         }
 
+        public const string Stress2ScenePath = "Assets/Game15/Scenes/Stress2.unity";
+        /// <summary>E1.2 WS1 on kit v2: 12 building prefabs (full: shell + Interior group) and 12 exterior-only prefabs, and the Stress2 scene (reuses StressSpawner reps: M all-active, J inactive interiors, E exterior-only).</summary>
+        public static void GenerateStress2Cli()
+        {
+            try
+            {
+                Directory.CreateDirectory(G15Paths.Prefabs + "/Stress2"); var full = new GameObject[12]; var ext = new GameObject[12];
+                for (int i = 0; i < 12; i++)
+                {
+                    int seed = i + 1; var lay = JsonUtility.FromJson<BLayout>(File.ReadAllText(LayoutPath(seed)));
+                    var g = Build(lay, $"B{seed}"); full[i] = PrefabUtility.SaveAsPrefabAsset(g, $"{G15Paths.Prefabs}/Stress2/B{seed}.prefab"); UnityEngine.Object.DestroyImmediate(g);
+                    var root = new GameObject($"BE{seed}"); var shell = new GameObject("Shell"); shell.transform.SetParent(root.transform, false); var sh = (GameObject)PrefabUtility.InstantiatePrefab(Load($"A-{2000 + seed:D4}"), shell.transform); sh.transform.localPosition = Vector3.zero;
+                    var fdm = new GameObject("FrontDoor"); fdm.transform.SetParent(root.transform, false); fdm.transform.position = new Vector3(3f, 0, 0); ext[i] = PrefabUtility.SaveAsPrefabAsset(root, $"{G15Paths.Prefabs}/Stress2/BE{seed}.prefab"); UnityEngine.Object.DestroyImmediate(root);
+                }
+                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                var cam = new GameObject("Main Camera") { tag = "MainCamera" }; var c = cam.AddComponent<Camera>(); c.fieldOfView = 60; c.farClipPlane = 600; cam.AddComponent<AudioListener>(); cam.AddComponent<UniversalAdditionalCameraData>().renderPostProcessing = true;
+                SetupLighting(0, 0); var gnd = GameObject.Find("Ground"); gnd.transform.position = new Vector3(100, -0.02f, 120); gnd.transform.localScale = new Vector3(60, 1, 60);
+                var boot = new GameObject("Bootstrap"); boot.AddComponent<Benchmark.BenchmarkRunner>(); boot.AddComponent<Benchmark.DebugPanel>().visible = false; var sp = boot.AddComponent<Benchmark.StressSpawner>(); sp.modular = full; sp.merged = full; sp.exteriorOnly = ext;
+                var vol = new GameObject("PostFX"); var v = vol.AddComponent<Volume>(); v.isGlobal = true; var prof = ScriptableObject.CreateInstance<VolumeProfile>(); prof.Add<Tonemapping>().mode.Override(TonemappingMode.ACES); var bl = prof.Add<Bloom>(); bl.intensity.Override(0.15f); bl.threshold.Override(1.1f);
+                string vp = G15Paths.Generated + "/Settings/Stress2_Volume.asset"; if (AssetDatabase.LoadAssetAtPath<VolumeProfile>(vp) != null) AssetDatabase.DeleteAsset(vp); AssetDatabase.CreateAsset(prof, vp); v.sharedProfile = prof;
+                EditorSceneManager.SaveScene(scene, Stress2ScenePath); Debug.Log("[G15:bld] generated " + Stress2ScenePath); EditorApplication.Exit(0);
+            }
+            catch (Exception e) { Debug.LogError("[G15:bld] " + e); EditorApplication.Exit(1); }
+        }
+
         /// <summary>Saves baked review/test scenes Assets/Game15/Scenes/V2/Bld_sN.unity (navmesh asset alongside, doors closed). CLI: -g15-seeds 1,4,5,9</summary>
         public static void GenerateScenesCli()
         {

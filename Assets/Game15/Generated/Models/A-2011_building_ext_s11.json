@@ -1,0 +1,58 @@
+{
+  "fbx": "A-2011_building_ext_s11.fbx",
+  "generator": "ArtSource/Scripts/build_building_blender.py",
+  "id": "A-2011",
+  "lod_tris": [],
+  "meta": {
+    "merged_modules": 147,
+    "tris_before_weld": 18832
+  },
+  "name": "building_ext_s11",
+  "origin": "procedural",
+  "params": {
+    "kind": "shop",
+    "layout": "building_s11.json",
+    "palette": {
+      "accent": "g15_in_plaster_cream",
+      "plaster": "g15_in_plaster_sky",
+      "steel": "g15_in_steel_blue"
+    }
+  },
+  "problems": [],
+  "seed": 11,
+  "stats": {
+    "bbox_max": [
+      12.649999618530273,
+      12.800000190734863,
+      8.449999809265137
+    ],
+    "bbox_min": [
+      -0.6500000357627869,
+      -1.3300000429153442,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_glass",
+      "g15_in_cement_weathered",
+      "g15_in_corrugated",
+      "g15_in_granite",
+      "g15_in_plaster_cream",
+      "g15_in_plaster_sky",
+      "g15_in_plaster_white",
+      "g15_in_plastic_black",
+      "g15_in_rcc",
+      "g15_in_steel_blue",
+      "g15_in_steel_painted",
+      "g15_in_teak",
+      "g15_plaster",
+      "g15_trim_white"
+    ],
+    "size": [
+      13.299999237060547,
+      14.130000114440918,
+      8.449999809265137
+    ],
+    "tris": 17278
+  }
+}
