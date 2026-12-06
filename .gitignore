@@ -27,3 +27,4 @@
 __pycache__/
 *.blend1
 *.blend2
+/Assets/Resources/buildinfo.txt*
