@@ -55,7 +55,7 @@ namespace Game15.Editor
             foreach (var l in lay.lights)
             {
                 var g = new GameObject("RoomLight"); g.transform.SetParent(root.transform, false); g.transform.position = new Vector3(l.pos[0], l.pos[1], l.pos[2]);
-                var li = g.AddComponent<Light>(); li.type = LightType.Point; li.range = l.range; li.intensity = l.intensity; li.color = new Color(l.color[0], l.color[1], l.color[2]); li.shadows = LightShadows.None;
+                var li = g.AddComponent<Light>(); li.type = LightType.Point; li.range = l.range; li.intensity = l.intensity; li.color = new Color(l.color[0], l.color[1], l.color[2]); li.shadows = LightShadows.Soft; li.shadowResolution = UnityEngine.Rendering.LightShadowResolution.Medium;
             }
             var id = root.AddComponent<AssetId>(); id.id = "H-0001"; id.origin = "procedural";
             Debug.Log($"[G15:house] {name}: placements={lay.placements.Length} doors={doors}");

@@ -14,6 +14,8 @@ namespace Game15.Benchmark
         /// <summary>0 = uncapped.</summary>
         public int targetFps = 0;
         public int vSyncCount = 0;
+        /// <summary>Frame-rate the run is judged against (cap value, or display rate / vsync divider). 0 = none.</summary>
+        public int budgetFps = 0;
         public int width = 1920, height = 1080;
         public float renderScale = 1f;
         public int qualityLevel = -1; // -1 = leave as is
@@ -29,7 +31,7 @@ namespace Game15.Benchmark
             d.durationSec = c.GetFloat("duration", d.durationSec);
             d.trial = c.GetInt("trial", d.trial);
             d.targetFps = c.GetInt("fps", d.targetFps);
-            d.vSyncCount = c.GetInt("vsync", d.vSyncCount);
+            d.vSyncCount = c.GetInt("vsync", d.vSyncCount); d.budgetFps = c.GetInt("budget", d.targetFps);
             d.width = c.GetInt("width", d.width);
             d.height = c.GetInt("height", d.height);
             d.renderScale = c.GetFloat("renderscale", d.renderScale);

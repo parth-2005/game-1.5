@@ -177,7 +177,7 @@ namespace Game15.Benchmark
         [Serializable] class Summary
         {
             public string scenario; public int seed, trial; public string unityVersion, platform, graphicsApi, gpu, gpuVendor, cpu;
-            public int gpuVramMbReported, systemRamMb, targetFps, vSyncCount, width, height; public string qualityName; public float renderScale;
+            public int gpuVramMbReported, systemRamMb, targetFps, vSyncCount, budgetFps, width, height; public double budgetMs, pctFramesWithinBudget; public string qualityName; public float renderScale;
             public string buildCommit; public bool developmentBuild;
             public FrameStatsResult frame;
             public string cpuTimeMs, gpuTimeMs, drawCalls, setPassCalls, triangles, gcAllocPerFrameBytes;
@@ -210,11 +210,16 @@ namespace Game15.Benchmark
                 targetFps = c.targetFps, vSyncCount = c.vSyncCount, width = Screen.width, height = Screen.height,
                 qualityName = QualitySettings.names[QualitySettings.GetQualityLevel()], renderScale = c.renderScale,
                 developmentBuild = Debug.isDebugBuild, buildCommit = Resources.Load<TextAsset>("buildinfo")?.text.Trim() ?? "unknown",
-                frame = FrameStats.Compute(fm),
+                frame = FrameStats.Compute(fm), budgetFps = c.budgetFps,
                 cpuTimeMs = Avg(_cpuMs, _cpuMs.Count > 0), gpuTimeMs = Avg(_gpuMs, gpuSeen),
                 drawCalls = CAvg(draw), setPassCalls = CAvg(setPass), triangles = CAvg(tris), gcAllocPerFrameBytes = CAvg(gc),
                 notes = "Counters marked 'unavailable' are not supplied by this build/platform and are not estimated."
             };
+            if (c.budgetFps > 0)
+            {   // headroom metric: share of frames that finished within the target frame time (+10% tolerance for pacing jitter)
+                sum.budgetMs = 1000.0 / c.budgetFps; int ok = 0; foreach (var v in fm) if (v <= sum.budgetMs * 1.10) ok++;
+                sum.pctFramesWithinBudget = fm.Length > 0 ? 100.0 * ok / fm.Length : 0;
+            }
             File.WriteAllText(Path.Combine(dir, "summary.json"), JsonUtility.ToJson(sum, true));
             File.WriteAllText(Path.Combine(dir, "config.json"), JsonUtility.ToJson(c, true));
             G15Log.Info("bench", $"wrote {dir} avgFps={sum.frame.avgFps:F1} p99={sum.frame.p99Ms:F2}ms gpu={sum.gpu} api={sum.graphicsApi}");

@@ -1,0 +1,110 @@
+{
+  "id": "E1-e1_modular_exterior",
+  "args": {
+    "id": "E1-e1_modular_exterior",
+    "build": "Builds/Linux/Game15.x86_64",
+    "trials": 3,
+    "duration": 45.0,
+    "warmup": 8.0,
+    "scenario": "e1_modular_exterior",
+    "seed": 1,
+    "scene": "E1_House",
+    "fps": "0,60",
+    "vsync": 0
+  },
+  "env": {
+    "date": "2026-12-06T14:18:29",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 620.70.10, 6141 MiB",
+    "kernel": "7.3.6-200.fc44.x86_64",
+    "ac_online": [
+      "1"
+    ],
+    "platform_profile": "performance",
+    "cpu_governor": "performance",
+    "mem_available_mb": 8364,
+    "commit": "6f81c84",
+    "dirty": true
+  },
+  "runs": {
+    "fps_cap_0": {
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 710.8852038797523,
+        "p95Ms": 1.863215684890747,
+        "p99Ms": 2.2367982864379883,
+        "onePercentLowFps": 447.0675814011195,
+        "worst1PctMeanFps": 391.0350700605653,
+        "spikesOver50Ms": 0,
+        "maxMs": 6.255860328674316
+      },
+      "worst_trial": {
+        "avgFps": 384.0386587698737,
+        "p95Ms": 3.4201459884643555,
+        "p99Ms": 3.9940407276153564,
+        "onePercentLowFps": 250.373010241448,
+        "worst1PctMeanFps": 231.42582342155762,
+        "spikesOver50Ms": 0,
+        "maxMs": 6.233801364898682
+      },
+      "cpuTimeMs": "1.407 (n=31991/31991)",
+      "gpuTimeMs": "1.155 (n=31658/31991)",
+      "drawCalls": "1459.7",
+      "triangles": "62470.1",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 708.4,
+      "vram_peak_delta_mb": 359.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000020",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": true,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    },
+    "fps_cap_60": {
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "graphicsApi": "Vulkan",
+      "median_trial": {
+        "avgFps": 59.98718487678656,
+        "p95Ms": 16.688810348510742,
+        "p99Ms": 16.754344940185547,
+        "onePercentLowFps": 59.68601002128618,
+        "worst1PctMeanFps": 59.6376251692691,
+        "spikesOver50Ms": 0,
+        "maxMs": 16.799171447753906
+      },
+      "worst_trial": {
+        "avgFps": 59.986130472734565,
+        "p95Ms": 16.689199447631836,
+        "p99Ms": 16.750417709350586,
+        "onePercentLowFps": 59.700003746280906,
+        "worst1PctMeanFps": 59.613571605648644,
+        "spikesOver50Ms": 0,
+        "maxMs": 17.005279541015625
+      },
+      "cpuTimeMs": "16.670 (n=2700/2700)",
+      "gpuTimeMs": "3.788 (n=2700/2700)",
+      "drawCalls": "1464.6",
+      "triangles": "62666.5",
+      "gcAllocPerFrameBytes": "0.0",
+      "rss_mb_peak": 603.1,
+      "vram_peak_delta_mb": 348.0,
+      "throttle_reason_codes_seen": [
+        "0x0000000000000001",
+        "0x0000000000000400"
+      ],
+      "throttle_concerning": false,
+      "trials": 3,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -38,11 +38,11 @@ def sample_smi(stop, rows):
         except Exception: pass
         stop.wait(1.0)
 
-def run_trial(a, fps, trial, outdir):
+def run_trial(a, fps, vsync, trial, outdir):
     exe = str((ROOT / a.build).resolve())
     shot = str(outdir / f"trial{trial}" / "final.png")
     cmd = [exe, "-g15-bench", *(["-g15-scene", a.scene] if a.scene else []), "-g15-scenario", a.scenario, "-g15-seed", str(a.seed), "-g15-trial", str(trial),
-           "-g15-warmup", str(a.warmup), "-g15-duration", str(a.duration), "-g15-fps", str(fps), "-g15-vsync", str(a.vsync),
+           "-g15-warmup", str(a.warmup), "-g15-duration", str(a.duration), "-g15-fps", str(fps if vsync == 0 else 0), "-g15-vsync", str(vsync), "-g15-budget", str(fps),
            "-g15-out", str(outdir), "-g15-screenshot", shot, "-logFile", str(outdir / f"trial{trial}.player.log")]
     idle = smi_once(); idle_used = float(idle[1])
     rows, stop = [], threading.Event()
@@ -76,17 +76,18 @@ def main():
     ap.add_argument("--id", required=True); ap.add_argument("--build", default="Builds/Linux/Game15.x86_64")
     ap.add_argument("--trials", type=int, default=3); ap.add_argument("--duration", type=float, default=120)
     ap.add_argument("--warmup", type=float, default=10); ap.add_argument("--scenario", default="baseline_empty")
-    ap.add_argument("--seed", type=int, default=1); ap.add_argument("--scene", default=""); ap.add_argument("--fps", default="0,60"); ap.add_argument("--vsync", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=1); ap.add_argument("--scene", default=""); ap.add_argument("--modes", default="24:0,30:0,60:0,60:1", help="comma list of FPS:vsyncCount. vsync 0 = software cap at FPS; vsync N>0 = display-synced (FPS is the budget, e.g. 60:1 on a 60 Hz panel, 30:2)")
     a = ap.parse_args()
     env = env_info()
     result = {"id": a.id, "args": vars(a), "env": env, "runs": {}}
-    for fps in [int(x) for x in a.fps.split(",")]:
-        outdir = ROOT / "benchmarks" / "raw" / a.id / f"fps{fps}"; outdir.mkdir(parents=True, exist_ok=True)
-        trials = [run_trial(a, fps, t, outdir) for t in range(a.trials)]
+    for mode in a.modes.split(","):
+        fps, vsync = (int(x) for x in mode.split(":")); label = f"cap{fps}" if vsync == 0 else f"vsync{vsync}_{fps}fps"
+        outdir = ROOT / "benchmarks" / "raw" / a.id / label; outdir.mkdir(parents=True, exist_ok=True)
+        trials = [run_trial(a, fps, vsync, t, outdir) for t in range(a.trials)]
         key = lambda s: s["frame"]["avgFps"]
         med = sorted(trials, key=key)[len(trials) // 2]; worst = min(trials, key=key)
         pick = lambda s: {k: s["frame"][k] for k in ("avgFps", "p95Ms", "p99Ms", "onePercentLowFps", "worst1PctMeanFps", "spikesOver50Ms", "maxMs")}
-        result["runs"][f"fps_cap_{fps}"] = {
+        result["runs"][label] = {"budget_fps": fps, "vsync": vsync, "pct_frames_within_budget_median": med["pctFramesWithinBudget"], "pct_frames_within_budget_worst": min(t["pctFramesWithinBudget"] for t in trials),
             "gpu": med["gpu"], "graphicsApi": med["graphicsApi"], "median_trial": pick(med), "worst_trial": pick(worst),
             "cpuTimeMs": med["cpuTimeMs"], "gpuTimeMs": med["gpuTimeMs"], "drawCalls": med["drawCalls"], "triangles": med["triangles"],
             "gcAllocPerFrameBytes": med["gcAllocPerFrameBytes"], "rss_mb_peak": max(t["rss_mb_peak"] for t in trials),
