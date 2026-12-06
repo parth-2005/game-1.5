@@ -1,0 +1,1 @@
+{ "name": "Game15.Benchmark", "rootNamespace": "Game15.Benchmark", "references": ["Game15.Core", "Unity.InputSystem", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "includePlatforms": [], "excludePlatforms": [], "autoReferenced": true }
