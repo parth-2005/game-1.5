@@ -20,7 +20,9 @@ namespace Game15.Editor
             try
             {
                 ProjectConfigurator.Apply();
-                SceneGenerator.GenerateBaseline();
+                // Never regenerate tracked scenes as a side effect of a build; just make sure the build list is right.
+                if (!File.Exists(SceneGenerator.BaselinePath)) SceneGenerator.GenerateBaseline();
+                else EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(SceneGenerator.BaselinePath, true) };
                 Directory.CreateDirectory("Assets/Resources");
                 File.WriteAllText("Assets/Resources/buildinfo.txt", GitCommit() + (dev ? "-dev" : ""));
                 AssetDatabase.Refresh();

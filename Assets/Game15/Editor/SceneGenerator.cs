@@ -13,9 +13,13 @@ namespace Game15.Editor
         public const string BaselinePath = "Assets/Game15/Scenes/Baseline_Empty.unity";
 
         [MenuItem("Game15/Generate Baseline Scene")]
-        public static void GenerateBaseline()
+        public static void GenerateBaseline() => GenerateBaseline(BaselinePath, true);
+
+        /// <summary>Generates the baseline scene at <paramref name="path"/>. Output is semantically deterministic
+        /// (see <see cref="Signature"/>) but not byte-identical: Unity assigns random fileIDs on creation.</summary>
+        public static void GenerateBaseline(string path, bool registerInBuild)
         {
-            Directory.CreateDirectory("Assets/Game15/Scenes");
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
             var cam = new GameObject("Main Camera") { tag = "MainCamera" };
@@ -35,10 +39,26 @@ namespace Game15.Editor
             runner.cameraRig = cam.transform;
             boot.AddComponent<DebugPanel>();
 
-            EditorSceneManager.SaveScene(scene, BaselinePath);
-            var scenes = new[] { new EditorBuildSettingsScene(BaselinePath, true) };
-            EditorBuildSettings.scenes = scenes;
-            Debug.Log("[G15:scene] generated " + BaselinePath);
+            EditorSceneManager.SaveScene(scene, path);
+            if (registerInBuild) EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(path, true) };
+            Debug.Log("[G15:scene] generated " + path);
+        }
+
+        /// <summary>Order-independent semantic fingerprint: names, transforms, component types, key light/camera values.</summary>
+        public static string Signature(Scene scene)
+        {
+            var lines = new System.Collections.Generic.List<string>();
+            foreach (var root in scene.GetRootGameObjects())
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                {
+                    var comps = new System.Collections.Generic.List<string>();
+                    foreach (var c in t.GetComponents<Component>()) if (c != null) comps.Add(c.GetType().Name);
+                    comps.Sort();
+                    var l = t.GetComponent<Light>();
+                    lines.Add($"{t.name}|{t.position:F3}|{t.rotation.eulerAngles:F2}|{t.localScale:F3}|{string.Join(",", comps)}|{(l != null ? l.type + "/" + l.shadows + "/" + l.intensity : "")}");
+                }
+            lines.Sort();
+            return string.Join("\n", lines);
         }
     }
 }
