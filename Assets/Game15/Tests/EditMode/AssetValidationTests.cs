@@ -64,7 +64,7 @@ namespace Game15.Tests
                 {
                     var mesh = mf.sharedMesh; Assert.IsNotNull(mesh, p);
                     Assert.Greater(mesh.uv.Length, 0, p + " missing UV0"); Assert.Greater(mesh.normals.Length, 0, p + " missing normals");
-                    var s = mesh.bounds.size; Assert.Less(Mathf.Max(s.x, s.y, s.z), go.GetComponent<AssetId>().id == "A-0050" ? 20f : 10f, p);   // modules < 10 m; merged house shell < 20 m Assert.Greater(Mathf.Max(s.x, s.y, s.z), 0.05f, p);
+                    var s = mesh.bounds.size; Assert.Less(Mathf.Max(s.x, s.y, s.z), int.Parse(go.GetComponent<AssetId>().id.Substring(2)) is (>= 50 and < 70) or (>= 1000) ? 40f : 10f, p);   // modules < 10 m; merged building shells < 40 m Assert.Greater(Mathf.Max(s.x, s.y, s.z), 0.05f, p);
                 }
             }
         }
@@ -126,7 +126,7 @@ namespace Game15.Tests
             foreach (var m in Directory.GetFiles(G15Paths.Materials, "g15_*.mat"))
             {
                 var mat = AssetDatabase.LoadAssetAtPath<Material>(m.Replace('\\', '/'));
-                if (mat.name == "g15_glass") continue;
+                if (mat.name == "g15_glass" || mat.name == "g15_in_grime") continue;   // special (transparent) materials have no PBR set
                 Assert.IsNotNull(mat.GetTexture("_BaseMap"), mat.name + " albedo"); Assert.IsNotNull(mat.GetTexture("_BumpMap"), mat.name + " normal");
                 Assert.IsNotNull(mat.GetTexture("_MetallicGlossMap"), mat.name + " ms");
             }

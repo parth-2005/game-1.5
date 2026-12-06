@@ -109,6 +109,25 @@ namespace Game15.Editor
                 UnityEngine.Object.DestroyImmediate(cam.gameObject); }
         }
 
+        /// <summary>Saves baked review/test scenes Assets/Game15/Scenes/V2/Bld_sN.unity (navmesh asset alongside, doors closed). CLI: -g15-seeds 1,4,5,9</summary>
+        public static void GenerateScenesCli()
+        {
+            try
+            {
+                var cl = new CommandLine(Environment.GetCommandLineArgs()); Directory.CreateDirectory("Assets/Game15/Scenes/V2");
+                foreach (var ss in cl.Get("seeds", "1,4,5,9").Split(','))
+                {
+                    int seed = int.Parse(ss); var lay = JsonUtility.FromJson<BLayout>(File.ReadAllText(LayoutPath(seed))); var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                    var cam = new GameObject("Main Camera") { tag = "MainCamera" }; cam.AddComponent<Camera>(); cam.AddComponent<AudioListener>(); SetupLighting(lay.footprint_m[0], lay.footprint_m[1]);
+                    var house = Build(lay, $"B{seed}"); Bake(house, out var surf);
+                    string navPath = $"{G15Paths.Generated}/Settings/Bld_s{seed}_NavMesh.asset"; if (AssetDatabase.LoadAssetAtPath<NavMeshData>(navPath) != null) AssetDatabase.DeleteAsset(navPath); AssetDatabase.CreateAsset(surf.navMeshData, navPath);
+                    EditorSceneManager.SaveScene(scene, $"Assets/Game15/Scenes/V2/Bld_s{seed}.unity"); Debug.Log($"[G15:bld] scene s{seed} saved");
+                }
+                EditorApplication.Exit(0);
+            }
+            catch (Exception e) { Debug.LogError("[G15:bld] " + e); EditorApplication.Exit(1); }
+        }
+
         /// <summary>Close-ups (door/window at 4 m, balcony, roof) and one collision-free interior view per room; CLI: -g15-seeds 1,4,5,9 -g15-out Captures/v2d</summary>
         public static void DetailShotsCli()
         {
