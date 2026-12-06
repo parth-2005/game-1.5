@@ -1,0 +1,45 @@
+{
+  "fbx": "A-0103_chair_dining.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0103",
+  "lod_tris": [
+    1296,
+    648,
+    258
+  ],
+  "meta": {
+    "lod_ratios": [
+      1.0,
+      0.5,
+      0.2
+    ]
+  },
+  "name": "chair_dining",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.22499999403953552,
+      0.22499999403953552,
+      0.949999988079071
+    ],
+    "bbox_min": [
+      -0.22499999403953552,
+      -0.22499999403953552,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_fabric",
+      "g15_wood_light"
+    ],
+    "size": [
+      0.44999998807907104,
+      0.44999998807907104,
+      0.949999988079071
+    ],
+    "tris": 1296
+  }
+}

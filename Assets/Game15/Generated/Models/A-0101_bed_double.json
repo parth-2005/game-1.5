@@ -1,0 +1,35 @@
+{
+  "fbx": "A-0101_bed_double.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0101",
+  "lod_tris": [],
+  "meta": {},
+  "name": "bed_double",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.800000011920929,
+      1.0,
+      1.100000023841858
+    ],
+    "bbox_min": [
+      -0.800000011920929,
+      -1.0,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_fabric",
+      "g15_wood_dark"
+    ],
+    "size": [
+      1.600000023841858,
+      2.0,
+      1.100000023841858
+    ],
+    "tris": 540
+  }
+}

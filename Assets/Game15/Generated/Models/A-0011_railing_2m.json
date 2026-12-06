@@ -1,0 +1,34 @@
+{
+  "fbx": "A-0011_railing_2m.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0011",
+  "lod_tris": [],
+  "meta": {},
+  "name": "railing_2m",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.0,
+      0.03999999910593033,
+      0.9800000190734863
+    ],
+    "bbox_min": [
+      -0.019999999552965164,
+      -0.03999999910593033,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_wood_dark"
+    ],
+    "size": [
+      2.0199999809265137,
+      0.07999999821186066,
+      0.9800000190734863
+    ],
+    "tris": 72
+  }
+}

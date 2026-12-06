@@ -1,0 +1,36 @@
+{
+  "fbx": "A-0106_counter_kitchen.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0106",
+  "lod_tris": [],
+  "meta": {},
+  "name": "counter_kitchen",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      1.2100000381469727,
+      0.3199999928474426,
+      0.8999999761581421
+    ],
+    "bbox_min": [
+      -1.2100000381469727,
+      -0.3199999928474426,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_concrete",
+      "g15_wood_dark",
+      "g15_wood_light"
+    ],
+    "size": [
+      2.4200000762939453,
+      0.6399999856948853,
+      0.8999999761581421
+    ],
+    "tris": 72
+  }
+}

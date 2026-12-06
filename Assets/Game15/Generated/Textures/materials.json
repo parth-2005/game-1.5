@@ -1,0 +1,125 @@
+{
+  "materials": [
+    {
+      "hasAo": false,
+      "name": "g15_plaster",
+      "special": "",
+      "tile_m": 2.0,
+      "tint": [
+        1.0,
+        0.95,
+        0.86
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_trim_white",
+      "special": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_brick",
+      "special": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_roof_tile",
+      "special": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_wood_floor",
+      "special": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_wood_dark",
+      "special": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_wood_light",
+      "special": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_fabric",
+      "special": "",
+      "tile_m": 0.5,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_metal",
+      "special": "",
+      "tile_m": 0.5,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": true,
+      "name": "g15_concrete",
+      "special": "",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "hasAo": false,
+      "name": "g15_glass",
+      "special": "glass",
+      "tile_m": 1.0,
+      "tint": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

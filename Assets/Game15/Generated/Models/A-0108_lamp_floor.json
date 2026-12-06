@@ -1,0 +1,45 @@
+{
+  "fbx": "A-0108_lamp_floor.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0108",
+  "lod_tris": [
+    228,
+    114,
+    56
+  ],
+  "meta": {
+    "lod_ratios": [
+      1.0,
+      0.5,
+      0.25
+    ]
+  },
+  "name": "lamp_floor",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.18000000715255737,
+      0.18000000715255737,
+      1.5499999523162842
+    ],
+    "bbox_min": [
+      -0.18000000715255737,
+      -0.18000000715255737,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_fabric",
+      "g15_metal"
+    ],
+    "size": [
+      0.36000001430511475,
+      0.36000001430511475,
+      1.5499999523162842
+    ],
+    "tris": 228
+  }
+}

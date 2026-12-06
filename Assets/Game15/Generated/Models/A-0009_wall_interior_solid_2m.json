@@ -1,0 +1,35 @@
+{
+  "fbx": "A-0009_wall_interior_solid_2m.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0009",
+  "lod_tris": [],
+  "meta": {},
+  "name": "wall_interior_solid_2m",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      2.0,
+      0.11500000208616257,
+      2.799999952316284
+    ],
+    "bbox_min": [
+      0.0,
+      -0.11500000208616257,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_plaster",
+      "g15_trim_white"
+    ],
+    "size": [
+      2.0,
+      0.23000000417232513,
+      2.799999952316284
+    ],
+    "tris": 48
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "fbx": "A-0007_stairs_straight_3m.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0007",
+  "lod_tris": [],
+  "meta": {
+    "riser": 0.2,
+    "run": 3.45,
+    "steps": 15,
+    "tread": 0.23
+  },
+  "name": "stairs_straight_3m",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      1.7999999523162842,
+      3.450000047683716,
+      3.0
+    ],
+    "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_wood_light"
+    ],
+    "size": [
+      1.7999999523162842,
+      3.450000047683716,
+      3.0
+    ],
+    "tris": 180
+  }
+}

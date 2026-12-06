@@ -27,7 +27,7 @@ def wall_solid(p, seed):
     m = Mesh("wall_solid_2m"); _wall(m); return [m.finish(1.0)], {}
 
 def wall_door(p, seed):
-    w = p.get("opening_w", 1.0); h = p.get("opening_h", 2.1)
+    w = p.get("opening_w", 1.1); h = p.get("opening_h", 2.1)
     x0 = (L - w) / 2; m = Mesh("wall_door_2m")
     for (y0, y1, mat) in ((-T/2, 0, BRICK), (0, T/2, PLASTER)):
         m.box(0, y0, 0, x0, y1, H, mat); m.box(x0 + w, y0, 0, L, y1, H, mat); m.box(x0, y0, h, x0 + w, y1, H, mat)
@@ -53,23 +53,53 @@ def wall_corner(p, seed):
     m = Mesh("wall_corner_post"); m.box(-T/2, -T/2, 0, T/2, T/2, H, BRICK); return [m.finish(1.0)], {}
 
 def floor_slab(p, seed):
-    m = Mesh("floor_slab_2m"); m.box(0, 0, 0, L, L, 0.0 + 0.001, WOOD_FLOOR)  # thin finish layer on top
-    m.box(0, 0, -0.2, L, L, 0.0, CONCRETE); return [m.finish(1.0)], {}
+    m = Mesh("floor_slab_2m"); m.box(0, 0, -0.001, L, L, 0.0, WOOD_FLOOR)  # finish layer on top
+    m.box(0, 0, -0.2, L, L, -0.001, PLASTER)  # underside reads as a plastered ceiling
+    return [m.finish(1.0)], {}
 
 def roof_gable(p, seed):
-    span = p.get("span", 6.0); rise = p.get("rise", 1.8); oh = 0.35
-    m = Mesh("roof_gable_2x6"); m.prism_gable(0, L, -oh, span + oh, 0, rise, ROOF, PLASTER)
+    span = p.get("span", 8.0); rise = p.get("rise", 2.4); oh = 0.35
+    m = Mesh("roof_gable_2x8"); m.prism_gable(0, L, -oh, span + oh, 0, rise, ROOF, PLASTER)
     return [m.finish(1.0)], {}
 
 def stairs(p, seed):
-    n = p.get("steps", 16); rise = STOREY / n; tread = p.get("tread", 0.27); w = p.get("width", 1.0)
+    n = p.get("steps", 15); rise = STOREY / n; tread = p.get("tread", 0.23); w = p.get("width", 1.8)
     m = Mesh("stairs_straight_3m")
     for i in range(n): m.box(0, i * tread, 0, w, (i + 1) * tread, (i + 1) * rise, WOOD_L)
     return [m.finish(1.0)], {"steps": n, "riser": rise, "tread": tread, "run": n * tread}
 
+def wall_interior(p, seed):
+    """Interior partition: plaster both sides, optional door opening. Faces +Y and -Y are both interior."""
+    door = p.get("door", False); w = 1.1; h = 2.1; x0 = (L - w) / 2
+    m = Mesh("wall_interior_door_2m" if door else "wall_interior_solid_2m")
+    for (y0, y1) in ((-T/2, 0), (0, T/2)):
+        if not door: m.box(0, y0, 0, L, y1, H, PLASTER)
+        else: m.box(0, y0, 0, x0, y1, H, PLASTER); m.box(x0 + w, y0, 0, L, y1, H, PLASTER); m.box(x0, y0, h, x0 + w, y1, H, PLASTER)
+    for sgn, y in ((1, T/2), (-1, -T/2)):
+        ya, yb = (y, y + 0.015 * sgn)
+        if not door: m.box(0, ya, 0, L, yb, 0.12, TRIM)
+        else: m.box(0, ya, 0, x0, yb, 0.12, TRIM); m.box(x0 + w, ya, 0, L, yb, 0.12, TRIM)
+    if door:
+        f = 0.05
+        m.box(x0, -T/2 - 0.01, 0, x0 + f, T/2 + 0.01, h, TRIM); m.box(x0 + w - f, -T/2 - 0.01, 0, x0 + w, T/2 + 0.01, h, TRIM)
+        m.box(x0, -T/2 - 0.01, h - f, x0 + w, T/2 + 0.01, h, TRIM)
+    return [m.finish(1.0)], ({"opening": {"x0": x0, "x1": x0 + w, "height": h}} if door else {})
+
+def wall_interior_door(p, seed): return wall_interior({"door": True}, seed)
+
+def band_brick(p, seed):
+    """Perimeter infill that closes the 0.2 m slab gap between storeys on the exterior (brick outside, plaster inside)."""
+    m = Mesh("band_brick_2m"); m.box(0, -T/2, 0, L, 0, 0.2, BRICK); m.box(0, 0, 0, L, T/2, 0.2, PLASTER); return [m.finish(1.0)], {}
+
+def railing(p, seed):
+    m = Mesh("railing_2m")
+    for i in range(5): m.box(i * 0.5 - 0.02 if i < 4 else L - 0.04, -0.02, 0, i * 0.5 + 0.02 if i < 4 else L, 0.02, 0.95, WOOD_D)
+    m.box(0, -0.04, 0.92, L, 0.04, 0.98, WOOD_D)
+    return [m.finish(1.0)], {}
+
 def door_leaf(p, seed):
-    m = Mesh("door_leaf"); m.box(0, -0.02, 0, 0.9, 0.02, 2.05, WOOD_D)
-    m.box(0.78, 0.02, 0.98, 0.86, 0.06, 1.02, METAL); m.box(0.78, -0.06, 0.98, 0.86, -0.02, 1.02, METAL)
+    m = Mesh("door_leaf"); m.box(0, -0.02, 0, 1.0, 0.02, 2.05, WOOD_D)
+    m.box(0.88, 0.02, 0.98, 0.96, 0.06, 1.02, METAL); m.box(0.88, -0.06, 0.98, 0.96, -0.02, 1.02, METAL)
     ob = m.finish(1.0); return [ob], {"hinge": "x=0 edge, rotate about Y(up)"}
 
 # ---- furniture ----
@@ -155,9 +185,13 @@ CATALOG = {
     "A-0003": ("wall_window_2m", wall_window, {}),
     "A-0004": ("wall_corner_post", wall_corner, {}),
     "A-0005": ("floor_slab_2m", floor_slab, {}),
-    "A-0006": ("roof_gable_2x6", roof_gable, {}),
+    "A-0006": ("roof_gable_2x8", roof_gable, {}),
     "A-0007": ("stairs_straight_3m", stairs, {}),
     "A-0008": ("door_leaf", door_leaf, {}),
+    "A-0009": ("wall_interior_solid_2m", wall_interior, {}),
+    "A-0010": ("wall_interior_door_2m", wall_interior_door, {}),
+    "A-0011": ("railing_2m", railing, {}),
+    "A-0012": ("band_brick_2m", band_brick, {}),
     "A-0101": ("bed_double", bed, {}),
     "A-0102": ("table_dining", table, {}),
     "A-0103": ("chair_dining", chair, {}),

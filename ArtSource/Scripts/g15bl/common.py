@@ -98,10 +98,14 @@ def stats(objs):
     return {"tris": tris, "bbox_min": list(bb_min), "bbox_max": list(bb_max), "size": list(bb_max - bb_min), "materials": sorted(mats), "has_uv": uv}
 
 def export_fbx(path, objs):
+    """Unity's FBX importer maps Blender (x,y,z) -> Unity (-x, z, -y). We bake a 180deg Z rotation into the mesh so the final
+    mapping is Unity (x, z, y): Blender +X -> Unity +X, Blender +Y -> Unity +Z, exterior wall face (-Y) -> Unity -Z. (ADR-003)"""
+    from mathutils import Matrix
+    for o in objs: o.data.transform(Matrix.Rotation(math.pi, 4, 'Z')); o.data.update()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs: o.select_set(True)
     bpy.context.view_layer.objects.active = objs[0]
-    bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={'MESH'}, axis_forward='-Z', axis_up='Y',
+    bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={'MESH'}, axis_forward='Z', axis_up='Y',
         apply_unit_scale=True, apply_scale_options='FBX_SCALE_ALL', bake_space_transform=True, mesh_smooth_type='FACE',
         add_leaf_bones=False, use_mesh_modifiers=True, embed_textures=False, path_mode='STRIP')

@@ -1,0 +1,14 @@
+{
+  "_doc": "g15 material name -> source set. tile_m = real-world metres covered by one texture repeat (UVs are in metres). Sources: ambientCG (CC0 1.0).",
+  "g15_plaster":    {"ambientcg": "PaintedPlaster017", "tile_m": 2.0, "metallic": 0.0, "tint": [1.0, 0.95, 0.86]},
+  "g15_trim_white": {"ambientcg": "Plaster002",        "tile_m": 1.0, "metallic": 0.0},
+  "g15_brick":      {"ambientcg": "Bricks105",         "tile_m": 1.0, "metallic": 0.0},
+  "g15_roof_tile":  {"ambientcg": "RoofingTiles012A",  "tile_m": 1.0, "metallic": 0.0},
+  "g15_wood_floor": {"ambientcg": "WoodFloor051",      "tile_m": 1.0, "metallic": 0.0},
+  "g15_wood_dark":  {"ambientcg": "Wood098",           "tile_m": 1.0, "metallic": 0.0},
+  "g15_wood_light": {"ambientcg": "Wood096",           "tile_m": 1.0, "metallic": 0.0},
+  "g15_fabric":     {"ambientcg": "Fabric084",         "tile_m": 0.5, "metallic": 0.0},
+  "g15_metal":      {"ambientcg": "Metal049A",         "tile_m": 0.5, "metallic": 1.0},
+  "g15_concrete":   {"ambientcg": "Concrete048",       "tile_m": 1.0, "metallic": 0.0},
+  "g15_glass":      {"special": "glass"}
+}

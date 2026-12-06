@@ -1,0 +1,35 @@
+{
+  "fbx": "A-0104_sofa_3seat.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0104",
+  "lod_tris": [],
+  "meta": {},
+  "name": "sofa_3seat",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      1.0499999523162842,
+      0.44999998807907104,
+      0.8500000238418579
+    ],
+    "bbox_min": [
+      -1.0499999523162842,
+      -0.44999998807907104,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_fabric",
+      "g15_wood_dark"
+    ],
+    "size": [
+      2.0999999046325684,
+      0.8999999761581421,
+      0.8500000238418579
+    ],
+    "tris": 2068
+  }
+}

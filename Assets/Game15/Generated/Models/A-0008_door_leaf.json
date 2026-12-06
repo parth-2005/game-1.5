@@ -1,0 +1,37 @@
+{
+  "fbx": "A-0008_door_leaf.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0008",
+  "lod_tris": [],
+  "meta": {
+    "hinge": "x=0 edge, rotate about Y(up)"
+  },
+  "name": "door_leaf",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      1.0,
+      0.05999999865889549,
+      2.049999952316284
+    ],
+    "bbox_min": [
+      0.0,
+      -0.05999999865889549,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_metal",
+      "g15_wood_dark"
+    ],
+    "size": [
+      1.0,
+      0.11999999731779099,
+      2.049999952316284
+    ],
+    "tris": 36
+  }
+}

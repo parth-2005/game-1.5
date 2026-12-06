@@ -1,0 +1,35 @@
+{
+  "fbx": "A-0102_table_dining.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0102",
+  "lod_tris": [],
+  "meta": {},
+  "name": "table_dining",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.800000011920929,
+      0.44999998807907104,
+      0.7599999904632568
+    ],
+    "bbox_min": [
+      -0.800000011920929,
+      -0.44999998807907104,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_wood_dark",
+      "g15_wood_light"
+    ],
+    "size": [
+      1.600000023841858,
+      0.8999999761581421,
+      0.7599999904632568
+    ],
+    "tris": 540
+  }
+}

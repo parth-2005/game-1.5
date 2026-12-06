@@ -1,0 +1,1 @@
+{ "name": "Game15.Interaction", "rootNamespace": "Game15.Interaction", "references": ["Game15.Core", "Unity.InputSystem"], "includePlatforms": [], "excludePlatforms": [], "autoReferenced": true }

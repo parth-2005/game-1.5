@@ -1,1 +1,1 @@
-{ "name": "Game15.Editor", "rootNamespace": "Game15.Editor", "references": ["Game15.Core", "Game15.Benchmark"], "includePlatforms": ["Editor"], "excludePlatforms": [], "autoReferenced": false }
+{ "name": "Game15.Editor", "rootNamespace": "Game15.Editor", "references": ["Game15.Core", "Game15.Benchmark", "Game15.Interaction", "Unity.AI.Navigation", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Runtime"], "includePlatforms": ["Editor"], "excludePlatforms": [], "autoReferenced": false }

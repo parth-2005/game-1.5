@@ -1,0 +1,35 @@
+{
+  "fbx": "A-0900_orientation_probe.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0900",
+  "lod_tris": [],
+  "meta": {},
+  "name": "orientation_probe",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "bbox_min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_metal",
+      "g15_plaster"
+    ],
+    "size": [
+      1.5,
+      2.0,
+      3.0
+    ],
+    "tris": 24
+  }
+}

@@ -1,0 +1,811 @@
+{
+  "assets": {
+    "A-0001": {
+      "fbx": "A-0001_wall_solid_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0001",
+      "lod_tris": [],
+      "meta": {},
+      "name": "wall_solid_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.061,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.10000000149011612,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_brick",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.2150000035762787,
+          2.799999952316284
+        ],
+        "tris": 36
+      }
+    },
+    "A-0002": {
+      "fbx": "A-0002_wall_door_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0002",
+      "lod_tris": [],
+      "meta": {
+        "opening": {
+          "height": 2.1,
+          "x0": 0.44999999999999996,
+          "x1": 1.55
+        }
+      },
+      "name": "wall_door_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.028,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.10999999940395355,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_brick",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.22499999403953552,
+          2.799999952316284
+        ],
+        "tris": 132
+      }
+    },
+    "A-0003": {
+      "fbx": "A-0003_wall_window_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0003",
+      "lod_tris": [],
+      "meta": {
+        "opening": {
+          "x0": 0.4,
+          "x1": 1.6,
+          "z0": 0.9,
+          "z1": 2.1
+        }
+      },
+      "name": "wall_window_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.027,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.1599999964237213,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_brick",
+          "g15_concrete",
+          "g15_glass",
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.2750000059604645,
+          2.799999952316284
+        ],
+        "tris": 192
+      }
+    },
+    "A-0004": {
+      "fbx": "A-0004_wall_corner_post.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0004",
+      "lod_tris": [],
+      "meta": {},
+      "name": "wall_corner_post",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.10000000149011612,
+          0.10000000149011612,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          -0.10000000149011612,
+          -0.10000000149011612,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_brick"
+        ],
+        "size": [
+          0.20000000298023224,
+          0.20000000298023224,
+          2.799999952316284
+        ],
+        "tris": 12
+      }
+    },
+    "A-0005": {
+      "fbx": "A-0005_floor_slab_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0005",
+      "lod_tris": [],
+      "meta": {},
+      "name": "floor_slab_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          2.0,
+          0.0
+        ],
+        "bbox_min": [
+          0.0,
+          0.0,
+          -0.20000000298023224
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_plaster",
+          "g15_wood_floor"
+        ],
+        "size": [
+          2.0,
+          2.0,
+          0.20000000298023224
+        ],
+        "tris": 24
+      }
+    },
+    "A-0006": {
+      "fbx": "A-0006_roof_gable_2x8.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0006",
+      "lod_tris": [],
+      "meta": {},
+      "name": "roof_gable_2x8",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          8.350000381469727,
+          2.4000000953674316
+        ],
+        "bbox_min": [
+          0.0,
+          -0.3499999940395355,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_plaster",
+          "g15_roof_tile"
+        ],
+        "size": [
+          2.0,
+          8.700000762939453,
+          2.4000000953674316
+        ],
+        "tris": 8
+      }
+    },
+    "A-0007": {
+      "fbx": "A-0007_stairs_straight_3m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0007",
+      "lod_tris": [],
+      "meta": {
+        "riser": 0.2,
+        "run": 3.45,
+        "steps": 15,
+        "tread": 0.23
+      },
+      "name": "stairs_straight_3m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          1.7999999523162842,
+          3.450000047683716,
+          3.0
+        ],
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_wood_light"
+        ],
+        "size": [
+          1.7999999523162842,
+          3.450000047683716,
+          3.0
+        ],
+        "tris": 180
+      }
+    },
+    "A-0008": {
+      "fbx": "A-0008_door_leaf.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0008",
+      "lod_tris": [],
+      "meta": {
+        "hinge": "x=0 edge, rotate about Y(up)"
+      },
+      "name": "door_leaf",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.027,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          1.0,
+          0.05999999865889549,
+          2.049999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.05999999865889549,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_metal",
+          "g15_wood_dark"
+        ],
+        "size": [
+          1.0,
+          0.11999999731779099,
+          2.049999952316284
+        ],
+        "tris": 36
+      }
+    },
+    "A-0009": {
+      "fbx": "A-0009_wall_interior_solid_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0009",
+      "lod_tris": [],
+      "meta": {},
+      "name": "wall_interior_solid_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.027,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.11500000208616257,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.23000000417232513,
+          2.799999952316284
+        ],
+        "tris": 48
+      }
+    },
+    "A-0010": {
+      "fbx": "A-0010_wall_interior_door_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0010",
+      "lod_tris": [],
+      "meta": {
+        "opening": {
+          "height": 2.1,
+          "x0": 0.44999999999999996,
+          "x1": 1.55
+        }
+      },
+      "name": "wall_interior_door_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.027,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.11500000208616257,
+          2.799999952316284
+        ],
+        "bbox_min": [
+          0.0,
+          -0.11500000208616257,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_plaster",
+          "g15_trim_white"
+        ],
+        "size": [
+          2.0,
+          0.23000000417232513,
+          2.799999952316284
+        ],
+        "tris": 156
+      }
+    },
+    "A-0011": {
+      "fbx": "A-0011_railing_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0011",
+      "lod_tris": [],
+      "meta": {},
+      "name": "railing_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.03999999910593033,
+          0.9800000190734863
+        ],
+        "bbox_min": [
+          -0.019999999552965164,
+          -0.03999999910593033,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_wood_dark"
+        ],
+        "size": [
+          2.0199999809265137,
+          0.07999999821186066,
+          0.9800000190734863
+        ],
+        "tris": 72
+      }
+    },
+    "A-0012": {
+      "fbx": "A-0012_band_brick_2m.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0012",
+      "lod_tris": [],
+      "meta": {},
+      "name": "band_brick_2m",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          2.0,
+          0.10000000149011612,
+          0.20000000298023224
+        ],
+        "bbox_min": [
+          0.0,
+          -0.10000000149011612,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_brick",
+          "g15_plaster"
+        ],
+        "size": [
+          2.0,
+          0.20000000298023224,
+          0.20000000298023224
+        ],
+        "tris": 24
+      }
+    },
+    "A-0101": {
+      "fbx": "A-0101_bed_double.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0101",
+      "lod_tris": [],
+      "meta": {},
+      "name": "bed_double",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.048,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.800000011920929,
+          1.0,
+          1.100000023841858
+        ],
+        "bbox_min": [
+          -0.800000011920929,
+          -1.0,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_fabric",
+          "g15_wood_dark"
+        ],
+        "size": [
+          1.600000023841858,
+          2.0,
+          1.100000023841858
+        ],
+        "tris": 540
+      }
+    },
+    "A-0102": {
+      "fbx": "A-0102_table_dining.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0102",
+      "lod_tris": [],
+      "meta": {},
+      "name": "table_dining",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.048,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.800000011920929,
+          0.44999998807907104,
+          0.7599999904632568
+        ],
+        "bbox_min": [
+          -0.800000011920929,
+          -0.44999998807907104,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_wood_dark",
+          "g15_wood_light"
+        ],
+        "size": [
+          1.600000023841858,
+          0.8999999761581421,
+          0.7599999904632568
+        ],
+        "tris": 540
+      }
+    },
+    "A-0103": {
+      "fbx": "A-0103_chair_dining.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0103",
+      "lod_tris": [
+        1296,
+        648,
+        258
+      ],
+      "meta": {
+        "lod_ratios": [
+          1.0,
+          0.5,
+          0.2
+        ]
+      },
+      "name": "chair_dining",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.057,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.22499999403953552,
+          0.22499999403953552,
+          0.949999988079071
+        ],
+        "bbox_min": [
+          -0.22499999403953552,
+          -0.22499999403953552,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_fabric",
+          "g15_wood_light"
+        ],
+        "size": [
+          0.44999998807907104,
+          0.44999998807907104,
+          0.949999988079071
+        ],
+        "tris": 1296
+      }
+    },
+    "A-0104": {
+      "fbx": "A-0104_sofa_3seat.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0104",
+      "lod_tris": [],
+      "meta": {},
+      "name": "sofa_3seat",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.051,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          1.0499999523162842,
+          0.44999998807907104,
+          0.8500000238418579
+        ],
+        "bbox_min": [
+          -1.0499999523162842,
+          -0.44999998807907104,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_fabric",
+          "g15_wood_dark"
+        ],
+        "size": [
+          2.0999999046325684,
+          0.8999999761581421,
+          0.8500000238418579
+        ],
+        "tris": 2068
+      }
+    },
+    "A-0105": {
+      "fbx": "A-0105_bookcase.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0105",
+      "lod_tris": [],
+      "meta": {},
+      "name": "bookcase",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.027,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.44999998807907104,
+          0.15000000596046448,
+          1.899999976158142
+        ],
+        "bbox_min": [
+          -0.44999998807907104,
+          -0.15000000596046448,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_wood_dark"
+        ],
+        "size": [
+          0.8999999761581421,
+          0.30000001192092896,
+          1.899999976158142
+        ],
+        "tris": 108
+      }
+    },
+    "A-0106": {
+      "fbx": "A-0106_counter_kitchen.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0106",
+      "lod_tris": [],
+      "meta": {},
+      "name": "counter_kitchen",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.027,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          1.2100000381469727,
+          0.3199999928474426,
+          0.8999999761581421
+        ],
+        "bbox_min": [
+          -1.2100000381469727,
+          -0.3199999928474426,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_concrete",
+          "g15_wood_dark",
+          "g15_wood_light"
+        ],
+        "size": [
+          2.4200000762939453,
+          0.6399999856948853,
+          0.8999999761581421
+        ],
+        "tris": 72
+      }
+    },
+    "A-0107": {
+      "fbx": "A-0107_wardrobe.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0107",
+      "lod_tris": [],
+      "meta": {},
+      "name": "wardrobe",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.6000000238418579,
+          0.30000001192092896,
+          2.0999999046325684
+        ],
+        "bbox_min": [
+          -0.6000000238418579,
+          -0.33000001311302185,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_metal",
+          "g15_wood_dark",
+          "g15_wood_light"
+        ],
+        "size": [
+          1.2000000476837158,
+          0.6299999952316284,
+          2.0999999046325684
+        ],
+        "tris": 48
+      }
+    },
+    "A-0108": {
+      "fbx": "A-0108_lamp_floor.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0108",
+      "lod_tris": [
+        228,
+        114,
+        56
+      ],
+      "meta": {
+        "lod_ratios": [
+          1.0,
+          0.5,
+          0.25
+        ]
+      },
+      "name": "lamp_floor",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.03,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          0.18000000715255737,
+          0.18000000715255737,
+          1.5499999523162842
+        ],
+        "bbox_min": [
+          -0.18000000715255737,
+          -0.18000000715255737,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_fabric",
+          "g15_metal"
+        ],
+        "size": [
+          0.36000001430511475,
+          0.36000001430511475,
+          1.5499999523162842
+        ],
+        "tris": 228
+      }
+    },
+    "A-0900": {
+      "fbx": "A-0900_orientation_probe.fbx",
+      "generator": "ArtSource/Scripts/g15bl/kit.py",
+      "id": "A-0900",
+      "lod_tris": [],
+      "meta": {},
+      "name": "orientation_probe",
+      "origin": "procedural",
+      "params": {},
+      "problems": [],
+      "seconds": 0.026,
+      "seed": 1,
+      "stats": {
+        "bbox_max": [
+          1.5,
+          2.0,
+          3.0
+        ],
+        "bbox_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "has_uv": true,
+        "materials": [
+          "g15_metal",
+          "g15_plaster"
+        ],
+        "size": [
+          1.5,
+          2.0,
+          3.0
+        ],
+        "tris": 24
+      }
+    }
+  },
+  "blender": "5.3.0",
+  "seed": 1
+}

@@ -1,0 +1,34 @@
+{
+  "fbx": "A-0105_bookcase.fbx",
+  "generator": "ArtSource/Scripts/g15bl/kit.py",
+  "id": "A-0105",
+  "lod_tris": [],
+  "meta": {},
+  "name": "bookcase",
+  "origin": "procedural",
+  "params": {},
+  "problems": [],
+  "seed": 1,
+  "stats": {
+    "bbox_max": [
+      0.44999998807907104,
+      0.15000000596046448,
+      1.899999976158142
+    ],
+    "bbox_min": [
+      -0.44999998807907104,
+      -0.15000000596046448,
+      0.0
+    ],
+    "has_uv": true,
+    "materials": [
+      "g15_wood_dark"
+    ],
+    "size": [
+      0.8999999761581421,
+      0.30000001192092896,
+      1.899999976158142
+    ],
+    "tris": 108
+  }
+}
